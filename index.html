@@ -1068,6 +1068,20 @@
     @media (max-width: 640px) {
       .masthead { padding: var(--space-lg) var(--space-md) var(--space-md); }
     }
+  
+    /* hero figure tiles: same size, figures level, each one a link */
+    html { scroll-behavior: smooth; }
+    #autonomy, #domains, #catalogue { scroll-margin-top: 16px; }
+    .masthead-stats { align-items: stretch; }
+    .masthead .stat-tile.stat-link { display: flex; flex-direction: column; justify-content: flex-start; min-height: 128px; text-decoration: none; color: inherit;
+      border-bottom: 2px solid #007de8; transition: background .15s, transform .15s; cursor: pointer; }
+    .masthead .stat-link .mono-label { height: 2.6em; line-height: 1.3em; margin: 0; overflow: hidden; }
+    .masthead .stat-link .stat-value { margin-top: 0; }
+    .masthead .stat-go { font-size: 0.75rem; color: rgb(255 255 255 / 0.7); margin-top: auto; padding-top: 6px; white-space: nowrap; }
+    .masthead .stat-go::after { content: " \2192"; }
+    .masthead .stat-link:hover, .masthead .stat-link:focus-visible { background: rgb(255 255 255 / 0.14); transform: translateY(-2px); outline: none; }
+    .masthead .stat-link:focus-visible { box-shadow: 0 0 0 2px #4fb3ff; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .masthead .stat-link:hover { transform: none; } }
   </style>
 </head>
 <body>
@@ -1087,20 +1101,23 @@
           Explore <span id="lede-total">75</span> AI capabilities structured across five levels of AI autonomy and six business domains - from deterministic rule-bound workflows to multi-agent orchestration with human sign-off.
         </p>
       </div>
-      <div class="masthead-stats" aria-label="Ecosystem summary figures">
-        <div class="stat-tile">
+      <nav class="masthead-stats" aria-label="Jump to a section">
+        <a class="stat-tile stat-link" href="#catalogue">
           <p class="mono-label">Capabilities</p>
-          <div class="stat-value" id="stat-total">79</div>
-        </div>
-        <div class="stat-tile stat-tile--neutral">
-          <p class="mono-label">Autonomy Levels</p>
+          <div class="stat-value" id="stat-total">75</div>
+          <span class="stat-go">View</span>
+        </a>
+        <a class="stat-tile stat-link" href="#autonomy">
+          <p class="mono-label">Autonomy levels</p>
           <div class="stat-value">5</div>
-        </div>
-        <div class="stat-tile stat-tile--neutral">
+          <span class="stat-go">View</span>
+        </a>
+        <a class="stat-tile stat-link" href="#domains">
           <p class="mono-label">Business areas</p>
           <div class="stat-value">6</div>
-        </div>
-      </div>
+          <span class="stat-go">View</span>
+        </a>
+      </nav>
     </header>
 
     <!-- Solutions library -->
@@ -1113,7 +1130,7 @@
     </section>
 
     <!-- 5 Autonomy Levels Interactive Strip -->
-    <section class="ladder-section" aria-labelledby="autonomy-heading">
+    <section class="ladder-section" id="autonomy" aria-labelledby="autonomy-heading">
       <div class="section-header-row">
         <h2 class="section-heading" id="autonomy-heading">The 5 <strong>Autonomy Levels</strong></h2>
         <span class="mono-label">Select any level to filter the directory</span>
@@ -1122,7 +1139,7 @@
     </section>
 
     <!-- Domain x Autonomy Matrix -->
-    <section class="matrix-panel" aria-labelledby="matrix-heading">
+    <section class="matrix-panel" id="domains" aria-labelledby="matrix-heading">
       <div class="section-header-row">
         <h2 class="section-heading" id="matrix-heading">Coverage Matrix: <strong>Domains × Autonomy</strong></h2>
         <button type="button" class="domain-fold-btn" id="btn-toggle-matrix" onclick="toggleMatrixVisibility()">
@@ -1148,7 +1165,7 @@
     </section>
 
     <!-- Search & Multi-Facet Filter Bar -->
-    <section class="controls-panel" aria-label="Search and filter controls">
+    <section class="controls-panel" id="catalogue" aria-label="Search and filter controls">
       <div class="controls-row">
         <div class="field-group">
           <label class="field-label" for="search-input">Search capabilities, workflows, or use cases</label>
