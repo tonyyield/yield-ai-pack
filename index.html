@@ -1,0 +1,3004 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<base href="/pack/">
+<title>Yield-AI Solutions Pack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #ffffff;
+      --surface-container-low: #f3f6fa;
+      --surface-container: #eef3f9;
+      --surface-container-high: #dde6f1;
+
+      /* Ink */
+      --on-surface: #0a101a;
+      --on-surface-variant: #4a5a70;
+
+      /* Rules */
+      --outline: #8a9bb3;
+      --outline-variant: #dde6f1;
+
+      /* Accents */
+      --primary: #007de8;
+      --on-primary: #ffffff;
+      --primary-container: #d6ebfc;
+      --on-primary-container: #0a101a;
+      --secondary: #265585;
+      --tertiary: #198038;
+      --error: #da1e28;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #007de8;
+      --data-2: #265585;
+      --data-3: #3a6ebd;
+      --data-4: #9f1853;
+      --data-context: #8d8d8d;
+
+      /* Fonts */
+      --font-headline: 'Montserrat', 'Segoe UI', sans-serif;
+      --font-body: 'Montserrat', 'Segoe UI', sans-serif;
+      --font-label: 'Montserrat', 'Segoe UI', sans-serif;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+      --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+      --rule: 1px solid var(--outline-variant);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+      --primary-hover: color-mix(in srgb, var(--primary), var(--on-surface) 25%);
+      --backdrop-scrim: rgb(10 16 26 / 0.6);
+
+      /* Shared semantic & focus tokens */
+      --positive: #198038;
+      --positive-container: #defbe6;
+      --warning: #8e6a00;
+      --warning-container: #fcf4d6;
+      --purple-container: #e8daff;
+      --teal-container: #d9fbfb;
+      --magenta-container: #ffd6e8;
+      --focus: #007de8;
+
+      /* Type scale (Dashboard / Explorer) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+      max-width: 1280px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Carbon Typography Helpers */
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .display-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 300;
+      line-height: 1.18;
+      letter-spacing: 0;
+      margin: var(--space-xs) 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    .display-title strong {
+      font-weight: 600;
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 300;
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-heading strong {
+      font-weight: 600;
+    }
+
+    .lede {
+      max-width: 68ch;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Header block */
+    .masthead {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: end;
+    }
+
+    .masthead-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .stat-tile {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-bottom: var(--indicator);
+    }
+    .stat-tile--neutral {
+      border-bottom-color: var(--outline-variant);
+    }
+    .stat-value {
+      font-family: var(--font-label);
+      font-weight: 300;
+      font-size: 1.75rem;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Autonomy Ladder Interactive Strip */
+    .ladder-section {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+    }
+
+    .ladder-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .ladder-tile {
+      appearance: none;
+      border: 0;
+      text-align: left;
+      background: var(--surface-container);
+      padding: var(--space-md);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      min-height: 132px;
+      border-bottom: 2px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+      color: var(--on-surface);
+    }
+    .ladder-tile:hover {
+      background: var(--surface-container-high);
+    }
+    .ladder-tile.is-active {
+      background: var(--surface-container);
+      border-bottom: var(--indicator);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+
+    .ladder-tile-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+      width: 100%;
+    }
+    .ladder-count {
+      font-family: var(--font-label);
+      font-size: 1.375rem;
+      font-weight: 400;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .ladder-name {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .ladder-desc {
+      font-size: 0.8125rem;
+      line-height: 1.4;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .ladder-footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-left: 3px solid var(--outline);
+    }
+    .draft-toggle-btn {
+      appearance: none;
+      background: var(--background);
+      border: 1px solid var(--outline);
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 36px;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .draft-toggle-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .draft-toggle-btn.is-active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Cross-Tab Matrix Panel */
+    .matrix-panel {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .matrix-toggle-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .matrix-scroll {
+      overflow-x: auto;
+      border-top: var(--rule);
+      border-bottom: var(--rule);
+    }
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      min-width: 720px;
+    }
+    .matrix-table th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+    }
+    .matrix-table th.num-col,
+    .matrix-table td.num-col {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+    .matrix-table tbody tr {
+      border-top: var(--rule);
+    }
+    .matrix-table tbody tr:nth-child(even) {
+      background: var(--surface-container);
+    }
+    .matrix-table td {
+      padding: var(--space-sm) var(--space-md);
+      vertical-align: middle;
+    }
+    .matrix-domain-btn {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      font-weight: 600;
+      color: var(--on-surface);
+      cursor: pointer;
+      text-align: left;
+      text-decoration: none;
+    }
+    .matrix-domain-btn:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+    .matrix-cell-btn {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      color: var(--primary);
+      font-weight: 600;
+      cursor: pointer;
+      min-width: 36px;
+      min-height: 32px;
+      text-align: right;
+    }
+    .matrix-cell-btn:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .matrix-cell-zero {
+      color: var(--secondary);
+      padding: var(--space-xs) var(--space-sm);
+      display: inline-block;
+    }
+
+    /* Filter & Search Control Bar */
+    .controls-panel {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .controls-row {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.3fr) minmax(0, 1.2fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .carbon-input,
+    .carbon-select {
+      height: 44px;
+      background: var(--background);
+      border: 0;
+      border-bottom: var(--field-rule);
+      padding: 0 var(--space-md);
+      color: var(--on-surface);
+      border-radius: 0;
+      width: 100%;
+    }
+    .carbon-select {
+      padding-right: var(--space-xl);
+      cursor: pointer;
+    }
+    .carbon-input:focus,
+    .carbon-select:focus {
+      border-bottom: var(--indicator);
+    }
+
+    .btn-ghost {
+      appearance: none;
+      height: 44px;
+      padding: 0 var(--space-md);
+      background: transparent;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      cursor: pointer;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-ghost:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Domain Pills Row */
+    .domain-filter-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+      padding-top: var(--space-xs);
+      border-top: var(--rule);
+    }
+    .domain-pill {
+      appearance: none;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 40px;
+      font-size: 0.875rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .domain-pill:hover {
+      background: var(--surface-container-high);
+    }
+    .domain-pill.is-active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+      font-weight: 500;
+    }
+    .domain-pill-count {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      opacity: 0.85;
+    }
+
+    /* Results Toolbar */
+    .results-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+    }
+    .view-switcher {
+      display: inline-flex;
+      border: 1px solid var(--outline-variant);
+    }
+    .view-btn {
+      appearance: none;
+      background: var(--background);
+      border: 0;
+      padding: var(--space-xs) var(--space-md);
+      min-height: 40px;
+      font-size: 0.875rem;
+      cursor: pointer;
+      color: var(--on-surface);
+      border-bottom: 2px solid transparent;
+    }
+    .view-btn.is-active {
+      background: var(--surface-container);
+      font-weight: 600;
+      border-bottom: var(--indicator);
+    }
+
+    /* Domain Sections & Card Grid */
+    .directory-content {
+      display: grid;
+      gap: var(--space-xl);
+    }
+    .domain-block {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .domain-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+    }
+    .domain-title-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .domain-fold-btn {
+      appearance: none;
+      background: transparent;
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 36px;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .domain-fold-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .agent-card {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-left: 3px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+      position: relative;
+    }
+    .agent-card:hover {
+      background: var(--surface-container-high);
+      border-left-color: var(--primary);
+    }
+    .agent-card.is-draft {
+      border-left-color: var(--outline);
+    }
+
+    .card-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .tag-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+
+    .carbon-tag {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-size: 0.75rem;
+      font-weight: 500;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .tag-automation {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .tag-assistant {
+      background: var(--teal-container);
+      color: var(--on-surface);
+    }
+    .tag-agent {
+      background: var(--purple-container);
+      color: var(--on-surface);
+    }
+    .tag-agentic {
+      background: var(--warning-container);
+      color: var(--on-surface);
+    }
+    .tag-multi {
+      background: var(--magenta-container);
+      color: var(--on-surface);
+    }
+    .tag-draft {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .tag-live {
+      background: var(--positive-container);
+      color: var(--on-surface);
+    }
+
+    .card-code {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+    .card-title {
+      font-weight: 600;
+      font-size: 1.0625rem;
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0 0;
+    }
+    .card-origin {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0;
+    }
+    .card-desc {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+      margin: var(--space-sm) 0 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-inline-details {
+      background: var(--background);
+      padding: var(--space-sm) var(--space-md);
+      border-left: 2px solid var(--primary);
+      display: grid;
+      gap: var(--space-xs);
+      font-size: 0.85rem;
+    }
+    .card-inline-details[hidden] {
+      display: none;
+    }
+
+    .card-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--rule);
+    }
+    .card-action-btn {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      padding: var(--space-xs) 0;
+      min-height: 40px;
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .card-action-btn:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+    .card-expand-btn {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 40px;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .card-expand-btn:hover {
+      color: var(--on-surface);
+    }
+
+    /* Table View */
+    .table-wrap {
+      overflow-x: auto;
+      border-top: var(--rule);
+      border-bottom: var(--rule);
+    }
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      min-width: 820px;
+    }
+    .spec-table th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      color: var(--on-surface);
+    }
+    .spec-table tbody tr {
+      border-top: var(--rule);
+      cursor: pointer;
+    }
+    .spec-table tbody tr:nth-child(even) {
+      background: var(--surface-container);
+    }
+    .spec-table tbody tr:hover {
+      background: var(--primary-container);
+    }
+    .spec-table td {
+      padding: var(--space-sm) var(--space-md);
+      vertical-align: top;
+    }
+    .table-row-btn {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      font-weight: 600;
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+    }
+    .table-row-btn:hover {
+      text-decoration: underline;
+    }
+
+    /* Empty State */
+    .empty-state {
+      background: var(--surface-container);
+      padding: var(--space-xl);
+      border-left: 3px solid var(--primary);
+      display: grid;
+      gap: var(--space-sm);
+      justify-items: start;
+    }
+
+    /* Detail Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--backdrop-scrim);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: var(--space-lg);
+      z-index: 1000;
+    }
+    .modal-backdrop[hidden] {
+      display: none;
+    }
+    .modal-panel {
+      background: var(--background);
+      width: 100%;
+      max-width: 780px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-2);
+      border-top: 3px solid var(--primary);
+      display: grid;
+      gap: 0;
+    }
+    .modal-header {
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      border-bottom: var(--rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .modal-close-btn {
+      appearance: none;
+      background: var(--background);
+      border: 1px solid var(--outline);
+      color: var(--on-surface);
+      width: 44px;
+      height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .modal-close-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .modal-body {
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .modal-spec-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .spec-box {
+      background: var(--surface-container);
+      padding: var(--space-md);
+    }
+    .spec-box-val {
+      font-weight: 600;
+      margin-top: var(--space-xs);
+      color: var(--on-surface);
+    }
+    .modal-section {
+      display: grid;
+      gap: var(--space-xs);
+      border-top: var(--rule);
+      padding-top: var(--space-md);
+    }
+    .modal-section p {
+      margin: 0;
+      max-width: 65ch;
+      line-height: 1.6;
+    }
+    .modal-guardrail-box {
+      background: var(--surface-container);
+      border-left: 3px solid var(--tertiary);
+      padding: var(--space-md);
+    }
+    .modal-guardrail-box p {
+      margin: var(--space-xs) 0 0;
+    }
+    .modal-footer {
+      background: var(--surface-container);
+      border-top: var(--rule);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .btn-primary {
+      appearance: none;
+      height: 44px;
+      padding: 0 var(--space-lg);
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+    .btn-secondary {
+      appearance: none;
+      height: 44px;
+      padding: 0 var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn-secondary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Footer / Architecture Context */
+    .architecture-footer {
+      border-top: var(--rule);
+      padding-top: var(--space-lg);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .arch-card {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-left: 3px solid var(--primary);
+    }
+    .arch-card h3 {
+      margin: var(--space-xs) 0;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    .arch-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+    .source-note {
+      grid-column: 1 / -1;
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      padding-top: var(--space-sm);
+      border-top: var(--rule);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 1024px) {
+      .masthead { grid-template-columns: 1fr; }
+      .ladder-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .controls-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .masthead-stats { grid-template-columns: 1fr; }
+      .ladder-grid { grid-template-columns: 1fr; }
+      .controls-row { grid-template-columns: 1fr; }
+      .modal-spec-grid { grid-template-columns: 1fr; }
+      .architecture-footer { grid-template-columns: 1fr; }
+      .modal-backdrop { padding: var(--space-sm); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+
+    /* ---- Solutions pack ---- */
+    .lib-hint { font-size: 0.875rem; color: var(--on-surface-variant); }
+    .library { display: grid; gap: var(--space-md); }
+    .lib-group { display: grid; gap: var(--space-sm); margin-top: var(--space-md); }
+    .lib-group h3 { margin: 0; font-size: 1rem; font-weight: 700; color: #265585; }
+    .lib-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: var(--space-md); }
+    .lib-card { background: var(--surface-container-low); border: 1px solid var(--outline-variant); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+    .lib-thumb { appearance: none; border: 0; padding: 0; margin: 0; cursor: zoom-in; display: block; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: #0a101a; }
+    .lib-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform var(--dur-short) var(--ease-out); }
+    .lib-thumb:hover img { transform: scale(1.03); }
+    .lib-body { padding: var(--space-md); display: flex; flex-direction: column; gap: var(--space-sm); flex: 1; }
+    .lib-body h4 { margin: 0; font-size: 1.0625rem; font-weight: 700; color: var(--on-surface); }
+    .lib-body p { margin: 0; font-size: 0.875rem; line-height: 1.45; color: var(--on-surface-variant); flex: 1; }
+    .lib-links { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-md); }
+    .lib-link { appearance: none; background: none; border: 0; padding: 4px 0; color: #007de8; font: inherit; font-size: 0.875rem; font-weight: 600; cursor: pointer; text-decoration: none; }
+    .lib-link:hover { text-decoration: underline; }
+    .card-info-btn { appearance: none; background: #d6ebfc; color: #0a4a8a; border: 0; border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 0.8125rem; font-weight: 600; cursor: pointer; }
+    .card-info-btn:hover { background: #bfdffa; }
+    .card-actions { flex-wrap: wrap; gap: var(--space-sm); }
+    .solution-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); background: #d6ebfc; color: #0a101a; border-radius: 8px; padding: var(--space-sm) var(--space-md); font-size: 0.9375rem; }
+    .modal-collateral { padding: 0 var(--space-lg) var(--space-md); }
+    .collateral-card { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: var(--space-md); align-items: center; background: #f3f6fa; border: 1px solid var(--outline-variant); border-radius: 10px; padding: var(--space-sm); }
+    .collateral-card img { width: 120px; height: 120px; object-fit: cover; object-position: top; border-radius: 6px; display: block; }
+    .collateral-card h4 { margin: 0 0 4px; font-size: 1rem; }
+    .collateral-card p { margin: 0 0 var(--space-xs); font-size: 0.875rem; color: var(--on-surface-variant); }
+    .viewer-backdrop { position: fixed; inset: 0; background: rgb(10 16 26 / 0.78); z-index: 2000; display: flex; justify-content: center; align-items: stretch; padding: var(--space-lg); }
+    .viewer-backdrop[hidden] { display: none; }
+    .viewer-panel { background: #ffffff; width: min(860px, 100%); border-radius: 12px; display: flex; flex-direction: column; overflow: hidden; }
+    .viewer-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); padding: var(--space-sm) var(--space-md); border-bottom: 1px solid var(--outline-variant); }
+    .viewer-titles h2 { margin: 0; font-size: 1.125rem; font-weight: 700; }
+    .viewer-cat { margin: 0; font-size: 0.75rem; font-weight: 600; color: #265585; }
+    .viewer-actions { display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap; }
+    .viewer-pdf { display: inline-flex; align-items: center; text-decoration: none; }
+    .viewer-scroll { overflow-y: auto; flex: 1; background: #0a101a; }
+    .viewer-scroll img { display: block; width: 100%; height: auto; }
+    @media (max-width: 640px) {
+      .viewer-backdrop { padding: 0; }
+      .viewer-panel { border-radius: 0; }
+      .collateral-card { grid-template-columns: 80px minmax(0, 1fr); }
+      .lib-card { flex-direction: row; }
+      .lib-thumb { width: 104px; flex: none; aspect-ratio: auto; min-height: 130px; }
+      .lib-body { padding: var(--space-sm) var(--space-md); }
+      .lib-body p { font-size: 0.8125rem; }
+      .collateral-card img { width: 80px; height: 80px; }
+    }
+
+    /* ---- Yield-AI brand layer ---- */
+    .brand-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: var(--space-md);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-lg);
+    }
+    .brand-mark { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: #ffffff; }
+    .brand-mark svg { width: 34px; height: 34px; flex: none; }
+    .brand-mark .wordmark { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 1.25rem; letter-spacing: 0.04em; }
+    .brand-mark .wordmark span { color: #5fb2f5; }
+    .brand-logo { height: 34px; width: auto; display: block; filter: brightness(0) invert(1); }
+    .brand-footer .brand-logo { height: 24px; }
+    .brand-tagline { font-size: var(--label-size); letter-spacing: 0.14em; text-transform: uppercase; color: #a9bdd6; font-weight: 600; }
+    .masthead {
+      background: linear-gradient(135deg, #0a101a 0%, #1c304a 100%);
+      color: #ffffff;
+      border-bottom: 4px solid #007de8;
+      border-radius: 10px;
+      padding: var(--space-xl) var(--space-xl) var(--space-lg);
+    }
+    .masthead .mono-label { color: #a9bdd6; }
+    .masthead .display-title, .masthead .display-title strong { color: #ffffff; }
+    .masthead .lede { color: #d4deea; }
+    .masthead .stat-tile { background: rgb(255 255 255 / 0.07); border-bottom-color: #007de8; border-radius: 6px; }
+    .masthead .stat-tile--neutral { border-bottom-color: rgb(255 255 255 / 0.25); }
+    .masthead .stat-value { color: #ffffff; font-weight: 600; }
+    .display-title strong, .section-heading strong { color: #265585; }
+    .masthead .display-title strong { color: #5fb2f5; }
+    .brand-footer {
+      display: flex; justify-content: space-between; align-items: center; gap: var(--space-md); flex-wrap: wrap;
+      background: #0a101a; color: #a9bdd6; border-radius: 10px;
+      padding: var(--space-md) var(--space-lg); font-size: 0.8125rem;
+    }
+    .brand-footer a { color: #5fb2f5; text-decoration: none; }
+    .brand-footer .brand-mark { color: #ffffff; }
+    .brand-footer .brand-mark .wordmark { font-size: 1rem; }
+    .brand-footer .brand-mark svg { width: 26px; height: 26px; }
+    @media (max-width: 640px) {
+      .masthead { padding: var(--space-lg) var(--space-md) var(--space-md); }
+    }
+  </style>
+</head>
+<body>
+
+
+  <div class="page-grid">
+    <!-- Masthead -->
+    <header class="masthead">
+      <div>
+        <div class="brand-bar">
+          <a class="brand-mark" href="https://www.yield-ai.ai" aria-label="Yield-AI home"><img class="brand-logo" src="assets/yield-logo.png" alt="Yield-AI"></a>
+          <span class="brand-tagline">AI Automation Partner</span>
+        </div>
+        <p class="mono-label">Solutions pack</p>
+        <h1 class="display-title">Interactive Catalogue of <strong>AI Agents, Assistants &amp; Automations</strong></h1>
+        <p class="lede">
+          Explore <span id="lede-total">75</span> AI capabilities structured across five levels of AI autonomy and six business domains - from deterministic rule-bound workflows to multi-agent orchestration with human sign-off.
+        </p>
+      </div>
+      <div class="masthead-stats" aria-label="Ecosystem summary figures">
+        <div class="stat-tile">
+          <p class="mono-label">Capabilities</p>
+          <div class="stat-value" id="stat-total">79</div>
+        </div>
+        <div class="stat-tile stat-tile--neutral">
+          <p class="mono-label">Autonomy Levels</p>
+          <div class="stat-value">5</div>
+        </div>
+        <div class="stat-tile stat-tile--neutral">
+          <p class="mono-label">Business areas</p>
+          <div class="stat-value">6</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Solutions library -->
+    <section class="library" aria-labelledby="library-heading">
+      <div class="section-header-row">
+        <h2 class="section-heading" id="library-heading">Solutions <strong>library</strong></h2>
+        <span class="lib-hint">Open any one-pager, or see the agents behind it</span>
+      </div>
+      <div id="library-root"></div>
+    </section>
+
+    <!-- 5 Autonomy Levels Interactive Strip -->
+    <section class="ladder-section" aria-labelledby="autonomy-heading">
+      <div class="section-header-row">
+        <h2 class="section-heading" id="autonomy-heading">The 5 <strong>Autonomy Levels</strong></h2>
+        <span class="mono-label">Select any level to filter the directory</span>
+      </div>
+      <div class="ladder-grid" id="autonomy-ladder"></div>
+    </section>
+
+    <!-- Domain x Autonomy Matrix -->
+    <section class="matrix-panel" aria-labelledby="matrix-heading">
+      <div class="section-header-row">
+        <h2 class="section-heading" id="matrix-heading">Coverage Matrix: <strong>Domains × Autonomy</strong></h2>
+        <button type="button" class="domain-fold-btn" id="btn-toggle-matrix" onclick="toggleMatrixVisibility()">
+          Hide matrix
+        </button>
+      </div>
+      <div class="matrix-scroll" id="matrix-container">
+        <table class="matrix-table" aria-label="Capability counts by operational domain and autonomy level">
+          <thead>
+            <tr>
+              <th scope="col">Operational Domain</th>
+              <th scope="col" class="num-col">Automations</th>
+              <th scope="col" class="num-col">AI Assistants</th>
+              <th scope="col" class="num-col">AI Agents</th>
+              <th scope="col" class="num-col">Agentic AI</th>
+              <th scope="col" class="num-col">Multi-Agent</th>
+              <th scope="col" class="num-col">Total</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Search & Multi-Facet Filter Bar -->
+    <section class="controls-panel" aria-label="Search and filter controls">
+      <div class="controls-row">
+        <div class="field-group">
+          <label class="field-label" for="search-input">Search capabilities, workflows, or use cases</label>
+          <input type="search" id="search-input" class="carbon-input" placeholder="e.g. invoice, Cyber Essentials, tender, triage, CRM…" oninput="handleSearchInput(this.value)">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="autonomy-select">Autonomy level</label>
+          <select id="autonomy-select" class="carbon-select" onchange="handleAutonomySelect(this.value)">
+            <option value="ALL">All autonomy levels</option>
+            <option value="Automations">Level 1 · Automations (30)</option>
+            <option value="AI Assistants">Level 2 · AI Assistants (36)</option>
+            <option value="AI Agents">Level 3 · AI Agents (5)</option>
+            <option value="Agentic AI">Level 4 · Agentic AI (2)</option>
+            <option value="Multi-Agent Systems">Level 5 · Multi-Agent Systems (2)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="maturity-select">Catalogue status</label>
+          <select id="maturity-select" class="carbon-select" onchange="handleMaturitySelect(this.value)">
+            <option value="ALL">All statuses</option>
+            <option value="Live Demo">Live demo available</option>
+            <option value="Core Solution">Core platform and solutions</option>
+            <option value="Concept">Concepts</option>
+          </select>
+        </div>
+        <button type="button" class="btn-ghost" onclick="resetAllFilters()">Reset filters</button>
+      </div>
+
+      <div class="domain-filter-strip" id="domain-pills" role="group" aria-label="Operational domain filters"></div>
+    </section>
+
+    <!-- Results Toolbar -->
+    <div class="results-toolbar">
+      <div class="mono-label" id="results-count" aria-live="polite">Showing all capabilities</div>
+      <div class="view-switcher" role="group" aria-label="Display layout">
+        <button type="button" class="view-btn is-active" id="view-btn-cards" onclick="setViewMode('cards')">Domain cards</button>
+        <button type="button" class="view-btn" id="view-btn-table" onclick="setViewMode('table')">Specification table</button>
+      </div>
+    </div>
+
+    <!-- Main Directory Output -->
+    <main id="directory-root" class="directory-content" aria-live="polite"></main>
+
+    <!-- Deployment & Governance Context -->
+    <footer class="architecture-footer">
+      <div class="arch-card">
+        <p class="mono-label">Deployment Pattern 01</p>
+        <h3>External AI Architecture</h3>
+        <p>
+          Connects through the Claude API on a dedicated, isolated client server with monitoring, automated backups, and a client portal - ideal for rapid deployment of starter solutions and department assistants.
+        </p>
+      </div>
+      <div class="arch-card">
+        <p class="mono-label">Deployment Pattern 02</p>
+        <h3>Private GPU Architecture</h3>
+        <p>
+          Operates a dedicated model hosted on a private GPU instance so sensitive documents and correspondence never leave the controlled environment, paired with the client's own isolated server and backups.
+        </p>
+      </div>
+    </footer>
+
+    <div class="brand-footer">
+      <a class="brand-mark" href="https://www.yield-ai.ai"><img class="brand-logo" src="data:image/png;base64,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" alt="Yield-AI"></a>
+      <span>Book a demo: <a href="https://www.yield-ai.ai/contact">yield-ai.ai/contact</a> &middot; Yield-AI Ltd &middot; Company No. 17015556</span>
+    </div>
+  </div>
+
+  <!-- Infographic viewer -->
+  <div class="viewer-backdrop" id="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="viewer-title" onclick="closeViewer()">
+    <div class="viewer-panel" onclick="event.stopPropagation()">
+      <div class="viewer-bar">
+        <div class="viewer-titles">
+          <p class="viewer-cat" id="viewer-cat"></p>
+          <h2 id="viewer-title"></h2>
+        </div>
+        <div class="viewer-actions">
+          <button type="button" class="btn-secondary" id="viewer-switch" hidden></button>
+          <a class="btn-primary viewer-pdf" id="viewer-pdf" href="#" target="_blank" rel="noopener">Open PDF</a>
+          <button type="button" class="modal-close-btn" onclick="closeViewer()" aria-label="Close infographic">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+      </div>
+      <div class="viewer-scroll" id="viewer-scroll"><img id="viewer-img" alt=""></div>
+    </div>
+  </div>
+
+  <!-- Capability Detail Modal -->
+  <div class="modal-backdrop" id="detail-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title" onclick="handleBackdropClick(event)">
+    <div class="modal-panel" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div>
+          <div class="tag-group" id="modal-tags"></div>
+          <h2 class="section-heading" id="modal-title" style="margin-top: var(--space-sm);"></h2>
+          <p class="card-origin" id="modal-origin"></p>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="closeDetailModal()" aria-label="Close specification modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-spec-grid">
+          <div class="spec-box">
+            <p class="mono-label">Operational Domain</p>
+            <div class="spec-box-val" id="modal-domain"></div>
+          </div>
+          <div class="spec-box">
+            <p class="mono-label">Autonomy Level</p>
+            <div class="spec-box-val" id="modal-autonomy"></div>
+          </div>
+          <div class="spec-box">
+            <p class="mono-label">Workflow Type</p>
+            <div class="spec-box-val" id="modal-workflow"></div>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <p class="mono-label">Core Function</p>
+          <p id="modal-function"></p>
+        </div>
+
+        <div class="modal-section">
+          <p class="mono-label">Workflow Mechanics &amp; Decision Logic</p>
+          <p id="modal-architecture"></p>
+        </div>
+
+        <div class="modal-guardrail-box">
+          <p class="mono-label">Human-in-the-Loop &amp; Governance Safeguards</p>
+          <p id="modal-guardrail"></p>
+        </div>
+
+        <div class="modal-section">
+          <p class="mono-label">Business Value</p>
+          <p id="modal-value"></p>
+        </div>
+      </div>
+
+      <div class="modal-collateral" id="modal-collateral"></div>
+
+      <div class="modal-footer">
+        <div style="display: flex; gap: var(--space-sm);">
+          <button type="button" class="btn-secondary" id="modal-prev-btn" onclick="stepModal(-1)">Previous</button>
+          <button type="button" class="btn-secondary" id="modal-next-btn" onclick="stepModal(1)">Next</button>
+        </div>
+        <button type="button" class="btn-primary" onclick="closeDetailModal()">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Complete 79-entry dataset grounded in Yield Services Index & Live Demo Agent Catalogue
+    const AUTONOMY_LEVELS = [
+      {
+        id: `Automations`,
+        step: `Level 1`,
+        workflowTag: `Fixed steps`,
+        tagClass: `tag-automation`,
+        description: `A fixed sequence of steps. AI may read or draft inside a step, but rules decide and the path never changes.`
+      },
+      {
+        id: `AI Assistants`,
+        step: `Level 2`,
+        workflowTag: `One answer`,
+        tagClass: `tag-assistant`,
+        description: `One prompt in, one answer out (often grounded in approved documents). No tool selection or autonomous branching.`
+      },
+      {
+        id: `AI Agents`,
+        step: `Level 3`,
+        workflowTag: `Picks a tool`,
+        tagClass: `tag-agent`,
+        description: `The AI chooses which tool or route to use for a request, then fixed deterministic rules verify the result.`
+      },
+      {
+        id: `Agentic AI`,
+        step: `Level 4`,
+        workflowTag: `Goal-led`,
+        tagClass: `tag-agentic`,
+        description: `Reads operational state, uses tools, and proposes or takes actions inside hard policy limits with human approval.`
+      },
+      {
+        id: `Multi-Agent Systems`,
+        step: `Level 5`,
+        workflowTag: `Team of agents`,
+        tagClass: `tag-multi`,
+        description: `A coordinator plans and delegates work to specialist agents, then compiles results with a complete audit trail.`
+      }
+    ];
+
+    const DOMAINS = [
+      {
+        id: `Documents & Knowledge`,
+        shortLabel: `Documents & Knowledge`,
+        summary: `Document extraction, tender authoring, internal knowledge bases, and brand-compliant document conversion.`
+      },
+      {
+        id: `Email & Customer Service`,
+        shortLabel: `Email & Customer Service`,
+        summary: `Shared mailbox triage, helpdesk ticketing, voice support routing, executive tone cloning, and customer response drafting.`
+      },
+      {
+        id: `Finance & Admin`,
+        shortLabel: `Finance & Admin`,
+        summary: `Invoice processing, ERP synchronisation, e-signatures, insurance claims workflows, and overdue payment chasing.`
+      },
+      {
+        id: `Sales & Marketing`,
+        shortLabel: `Sales & Marketing`,
+        summary: `Account enrichment, product catalogue authoring, SQL-backed sales intelligence, quote matching, and CRM operations.`
+      },
+      {
+        id: `People, Compliance & Operations`,
+        shortLabel: `People, Compliance & Ops`,
+        summary: `Onboarding and offboarding lifecycles, Cyber Essentials evidence, statutory deadlines, HR tools, and multi-agent crews.`
+      },
+      {
+        id: `Bespoke, Concepts & Drafts`,
+        shortLabel: `Bespoke & Concepts`,
+        summary: `Custom Discovery Day builds, model benchmarking, M&A due diligence concepts, usage telemetry, and unscoped n8n drafts.`
+      }
+    ];
+
+    const RAW_CATALOGUE = [
+      // 1. DOCUMENTS & KNOWLEDGE (16)
+      {
+        id: `YLD-01`,
+        name: `Ringfence (answers from your documents)`,
+        domain: `Documents & Knowledge`,
+        autonomy: `AI Assistants`,
+        workflowType: `One answer`,
+        origin: `Starter solution · Client document Q&A`,
+        maturity: `Core Solution`,
+        coreFunction: `Delivers accurate answers grounded strictly in the client's own internal documents and approved files.`,
+        architecture: `Indexes uploaded company documentation and retrieves relevant passages on demand so responses reflect verified internal knowledge rather than open-web assumptions.`,
+        humanLoop: `Isolated to the client's private document boundary with source-backed answers ready for staff verification.`,
+        businessValue: `Eliminates hours spent searching shared drives and prevents staff from acting on outdated or unverified guidance.`
+      },
+      {
+        id: `YLD-02`,
+        name: `Document Automation`,
+        domain: `Documents & Knowledge`,
+        autonomy: `Automations`,
+        workflowType: `Fixed steps`,
+        origin: `Trade distribution · Solutions`,
+        maturity: `Live Demo`,
+        coreFunction: `Reads supplier invoices, sales orders, and order acknowledgements with AI, then runs deterministic checks against ERP records.`,
+        architecture: `Fixed rules verify supplier identity, purchase order, goods received, line amounts, duplicates, and VAT before posting clean documents automatically.`,
+        humanLoop: `Clean documents post automatically; doubtful or mismatched items are held in an exception queue with the exact failure reason.`,
+        businessValue: `Accelerates back-office trade processing while ensuring zero unverified variances reach the ledger.`
+      },
+      {
+        id: `YLD-03`,
+        name: `Knowledge Base AI`,
+        domain: `Documents & Knowledge`,
+        autonomy: `AI Assistants`,
+        workflowType: `One answer`,
+        origin: `Core Agents · Support documentation`,
+        maturity: `Core Solution`,
+        coreFunction: `Drafts structured help articles directly from resolved customer and internal support tickets.`,
+        architecture: `Takes solved ticket threads as input and produces a clean, reusable knowledge base entry following a single-pass editorial prompt.`,
+        humanLoop: `Outputs are staged as draft articles for a support lead to review and publish.`,
+        businessValue: `Keeps self-service help libraries current without pulling engineers or support agents away from live queues.`
+      },
+      {
+        id: `YLD-04`,
+        name: `Document Branding Agent`,
+        domain: `Documents & Knowledge`,
+        autonomy: `Automations`,
+        workflowType: `Fixed steps`,
+        origin: `Core Agents · Document formatting`,
+        maturity: `Core Solution`,
+        coreFunction: `Restyles slide decks and operational documents to match the client's visual identity and layout standards.`,
+        architecture: `Follows a deterministic document conversion and template-mapping pipeline to apply typography, spacing, and brand assets consistently.`,
+        humanLoop: `Produces the restyled document for final visual sign-off before external distribution.`,
+        businessValue: `Removes manual formatting bottlenecks across sales, consulting, and leadership teams.`
+      },
+      {
+        id: `YLD-05`,
+        name: `Tender Response Assistant`,
+        domain: `Documents & Knowledge`,
+        autonomy: `AI Assistants`,
+        workflowType: `One answer`,
+        origin: `Core Agents · Bid authoring`,
+        maturity: `Core Solution`,
+        coreFunction: `Drafts tailored tender responses by drawing on historical bids and approved company capability documents.`,
+        architecture: `Retrieves relevant past submissions and company facts to assemble structured first-draft answers in a consistent bid tone.`,
+        humanLoop: `All drafted responses require human review and compliance checking prior to bid submission.`,
+        businessValue: `Compresses bid preparation cycles and increases consistency across complex commercial proposals.`
+      },
+      {
+        id: `YLD-06`,
+        name: `Claims Knowledge Base`,
+        domain: `Documents & Knowledge`,
+        autonomy: `AI Assistants`,
+        workflowType: `One answer`,
+        origin: `Insurance claims pack · Agent 6`,
+        maturity: `Live Demo`,
+        coreFunction: `Answers claims queries strictly from approved articles with explicit citations, while ingesting new documents as drafts and flagging duplicates or stale guidance.`,
+        architecture: `Applies a strict retrieval gate: if no approved article matches the query, no AI call is made at all.`,
+        humanLoop: `Ingested updates remain drafts until approved; every answer cites the exact source article.`,
+        businessValue: `Protects regulated claims handlers from hallucinated policy guidance and keeps procedural knowledge auditable.`
+      },
+      {
+        id: `YLD-07`,
+        name: `Brand Studio`,
+        domain: `Documents & Knowledge`,
+        autonomy: `Automations`,
+        workflowType: `Fixed steps`,
+        origin: `Standalone solutions · Brand Studio`,
+        maturity: `Live Demo`,
+        coreFunction: `Reviews uploaded marketing one-pagers, flags unbacked claims and jargon against an approved-facts library, and renders a branded PDF.`,
+        architecture: `Follows a linear pipeline: document upload, automated claims check against verified facts, section-by-section approval, and deterministic PDF rendering.`,
+        humanLoop: `A person must approve each reviewed section before the branded PDF is generated.`,
+        businessValue: `Prevents off-brand messaging and unsubstantiated marketing claims from reaching clients.`
+      },
+      {
+        id: `YLD-08`,
+        name: `Tender Question answerer`,
+        domain: `Documents & Knowledge`,
+        autonomy: `AI Assistants`,
+        workflowType: `One answer`,
+        origin: `RFQ & Tender Platform`,
+        maturity: `Live Demo`,
+        coreFunction: `Drafts an answer to an individual tender question from matching entries in the organisation's answer library.`,
+        architecture: `Retrieval-based drafting pairs indexed past answers with the incoming question and saves the output as a reviewable draft.`,
+        humanLoop: `Saved strictly for human review and editing before inclusion in any submission.`,
+        businessValue: `Eliminates repetitive copy-pasting across multi-question procurement portals.`
+      },
+      {
+        id: `YLD-09`,
+        name: `Bid Assessment`,
+        domain: `Documents & Knowledge`,
+        autonomy: `Automations`,
+        workflowType: `Fixed steps`,
+        origin: `RFQ & Tender Platform`,
+        maturity: `Live Demo`,
+        coreFunction: `Performs Go/No-Go qualification using fixed scoring rules or by extracting text from an uploaded tender document for structured AI assessment.`,
+        architecture: `Deterministic criteria scoring works alongside structured text extraction to evaluate fit, capability gaps, and risk.`,
+        humanLoop: `Advisory only - bid directors retain full authority over the final Go/No-Go decision.`,
+        businessValue: `Stops teams from investing weeks into low-probability tenders.`
+      },
+      {
+        id: `YLD-10`,
+        name: `Tender Question extractor`,
+        domain: `Documents & Knowledge`,
+        autonomy: `Automations`,
+        workflowType: `Fixed steps`,
+        origin: `RFQ & Tender Platform`,
+        maturity: `Live Demo`,
+        coreFunction: `Pulls discrete, numbered questions out of raw, unstructured tender document text.`,
+        architecture: `Fixed extraction step converts dense specification PDFs into structured question records ready for assignment.`,
+        humanLoop: `Extracted question lists can be verified and assigned by a bid coordinator.`,
+        businessValue: `Ensures no mandatory sub-question or compliance requirement is overlooked during intake.`
+      },
+      {
+        id: `YLD-11`,
+        name: `Past-answer importer`,
+        domain: `Documents & Knowledge`,
+        autonomy: `Automations`,
+        workflowType: `Fixed steps`,
+        origin: `RFQ & Tender Platform`,
+        maturity: `Live Demo`,
+        coreFunction: `Extracts question-and-answer pairs from completed historical tender submissions and imports them into the library as drafts.`,
+        architecture: `Batch parsing workflow structures legacy documents into clean Q&A pairs for curation.`,
+        humanLoop: `Imported entries are marked as drafts requiring human review before becoming live library answers.`,
+        businessValue: `Unlocks years of institutional bid knowledge trapped in static archive folders.`
+      },
+      {
+        id: `YLD-12`,
+        name: `Knowledge Chat & Ingest`,
+        domain: `Documents & Knowledge`,
+        autonomy: `AI Assistants`,
+        workflowType: `One answer`,
+        origin: `Secure Internal Knowledge Base · RFQ & Tender`,
+        maturity: `Live Demo`,
+        coreFunction: `Enables conversational Q&A over internal documents by ingesting text, chunking and embedding it, and querying stored chunks plus an accreditations lookup.`,
+        architecture: `Combines vector indexing with deterministic accreditations lookup to ground answers in verified company data.`,
+        humanLoop: `Users inspect grounded responses directly against ingested internal document stores.`,
+        businessValue: `Gives commercial and delivery teams instant access to policies, accreditations, and technical evidence.`
+      },
+      {
+        id: `YLD-13`,
+        name: `Document Assist chat`,
+        domain: `Documents & Knowledge`,
+        autonomy: `AI Assistants`,
+        workflowType: `One answer`,
+        origin: `Secure Internal Knowledge Base · RFQ & Tender`,
+        maturity: `Live Demo`,
+        coreFunction: `Summarises an uploaded document or answers targeted questions about its contents behind a security gateway.`,
+        architecture: `Single-document prompt execution guarded by an input/output gateway that controls what enters and leaves the model.`,
+        humanLoop: `Gateway policy enforces data boundaries while users review generated summaries.`,
+        businessValue: `Speeds up contract, policy, and specification review without exposing sensitive files to unmanaged tools.`
+      },
+      {
+        id: `YLD-14`,
+        name: `Client researcher`,
+        domain: `Documents & Knowledge`,
+        autonomy: `Automations`,
+        workflowType: `Fixed steps`,
+        origin: `RFQ & Tender Platform`,
+        maturity: `Live Demo`,
+        coreFunction: `Reads a prospective client's public website, chunks and embeds the content, and ingests it into the bid knowledge base.`,
+        architecture: `Fixed crawl, chunk, and embed pipeline that degrades gracefully to a clear unavailability message if the web reader cannot reach the target.`,
+        humanLoop: `Provides transparent ingestion status and lets bid writers query verified prospect context.`,
+        businessValue: `Accelerates pre-bid discovery and ensures proposals reflect the buyer's stated priorities.`
+      },
+      {
+        id: `YLD-15`,
+        name: `Document & Tender Intake Assistant`,
+        domain: `Documents & Knowledge`,
+        autonomy: `Unscoped Draft`,
+        workflowType: `Not classified`,
+        origin: `Inactive draft in n8n · Agent Status`,
+        maturity: `Inactive Draft`,
+        coreFunction: `Placeholder entry in the n8n workflow environment awaiting formal scoping; no operational description is defined yet.`,
+        architecture: `Currently an inactive workflow skeleton without verified step logic or rules.`,
+        humanLoop: `Not active in production; requires Discovery scoping before classification.`,
+        businessValue: `Signals planned roadmap capacity for automated tender intake pipelines.`
+      },
+      {
+        id: `YLD-16`,
+        name: `Public Sector Tender & Procurement Watch`,
+        domain: `Documents & Knowledge`,
+        autonomy: `Unscoped Draft`,
+        workflowType: `Not classified`,
+        origin: `Inactive draft in n8n · Agent Status`,
+        maturity: `Inactive Draft`,
+        coreFunction: `Placeholder entry in the n8n workflow environment awaiting formal scoping; no operational description is defined yet.`,
+        architecture: `Currently an inactive workflow skeleton without verified step logic or rules.`,
+        humanLoop: `Not active in production; requires Discovery scoping before classification.`,
+        businessValue: `Signals planned roadmap capacity for monitoring public sector procurement notices.`
+      },
+
+      // 2. EMAIL & CUSTOMER SERVICE (12)
+      {
+        id: `YLD-17`,
+        name: `Mailbox triage`,
+        domain: `Email & Customer Service`,
+        autonomy: `AI Assistants`,
+        workflowType: `One answer`,
+        origin: `Starter solution · Shared mailbox`,
+        maturity: `Core Solution`,
+        coreFunction: `Sorts incoming messages in a shared team mailbox and drafts context-appropriate replies for staff.`,
+        architecture: `Classifies incoming emails by topic and urgency, then prepares structured draft responses inside the mailbox workflow.`,
+        humanLoop: `Staff review, refine, and send drafted replies; nothing is dispatched autonomously.`,
+        businessValue: `Cuts inbox backlog and speeds up first-response times on high-volume shared addresses.`
+      },
+      {
+        id: `YLD-18`,
+        name: `AI Helpdesk`,
+        domain: `Email & Customer Service`,
+        autonomy: `Automations`,
+        workflowType: `Fixed steps`,
+        origin: `Core Agents · Support workflow`,
+        maturity: `Core Solution`,
+        coreFunction: `Converts inbound support emails into structured tickets and generates draft replies for an agent to send.`,
+        architecture: `Deterministic intake pipeline logs the ticket, extracts metadata, and invokes AI drafting as a fixed step.`,
+        humanLoop: `A human support agent reviews and sends every outbound reply.`,
+        businessValue: `Eliminates manual ticket creation while maintaining human quality control over customer communications.`
+      },
+      {
+        id: `YLD-19`,
+        name: `Client Support Portal`,
+        domain: `Email & Customer Service`,
+        autonomy: `Automations`,
+        workflowType: `Fixed steps`,
+        origin: `Core Agents · Portal interface`,
+        maturity: `Core Solution`,
+        coreFunction: `Provides authenticated client login access to the self-service knowledge base and live support ticket tracker.`,
+        architecture: `Deterministic portal and authentication workflow linking client accounts to their ticket history and approved help articles.`,
+        humanLoop: `Clients manage their own enquiries transparently while agents handle escalated tickets.`,
+        businessValue: `Reduces status-chasing emails and gives clients a single structured channel for support.`
+      },
+      {
+        id: `YLD-20`,
+        name: `Tier-1 Voice Support Agent`,
+        domain: `Email & Customer Service`,
+        autonomy: `AI Agents`,
+        workflowType: `Picks a tool`,
+        origin: `Core Agents · ElevenLabs voice`,
+        maturity: `Core Solution`,
+        coreFunction: `Answers incoming tier-1 support calls using ElevenLabs conversational voice and selects the right knowledge or ticket tool to resolve or route enquiries.`,
+        architecture: `Voice interface connects to an agent router that chooses between knowledge lookup, status checks, or ticket escalation.`,
+        humanLoop: `Complex or unresolved calls escalate smoothly to human support specialists with full call transcripts.`,
+        businessValue: `Provides immediate out-of-hours and peak-time telephone coverage without long hold queues.`
+      },
+      {
+        id: `YLD-21`,
+        name: `Broker status updates`,
+        domain: `Email & Customer Service`,
+        autonomy: `Automations`,
+        workflowType: `Fixed steps`,
+        origin: `Insurance claims pack · Agent 3`,
+        maturity: `Live Demo`,
+        coreFunction: `Drafts dated broker updates from claim file notes and insurer communications, citing the exact source of every sentence.`,
+        architecture: `Fixed-step drafting workflow binds every generated statement to its underlying file note or insurer message.`,
+        humanLoop: `A person must approve the update before it is published or emailed (simulated dispatch in demo).`,
+        businessValue: `Keeps brokers informed with verifiable, audit-ready updates in a fraction of the usual drafting time.`
+      },
+      {
+        id: `YLD-22`,
+        name: `Clone Me: email triage`,
+        domain: `Email & Customer Service`,
+        autonomy: `Agentic AI`,
+        workflowType: `Goal-led`,
+        origin: `Standalone solutions · Clone Me`,
+        maturity: `Live Demo`,
+        coreFunction: `Reads each email an away executive receives, writes back in the tone used with that specific contact, clears inbox noise, and evaluates routine approvals.`,
+        architecture: `Goal-led agent governed by a hard policy gate (allow-list, low-value payment threshold, daily cap, and bank-detail change check) to handle, queue for approval, or escalate.`,
+        humanLoop: `Strict coded policy guardrails block unapproved bank changes or high-value actions, escalating sensitive items to a deputy.`,
+        businessValue: `Prevents executive inbox bottlenecks during travel or leave without compromising financial or security controls.`
+      },
+      {
+        id: `YLD-23`,
+        name: `Clone Me: learn tone`,
+        domain: `Email & Customer Service`,
+        autonomy: `Automations`,
+        workflowType: `Fixed steps`,
+        origin: `Standalone solutions · Clone Me`,
+        maturity: `Live Demo`,
+        coreFunction: `Reads an executive's sent mail, learns the communication tone used with each contact, validates the profile against source emails, and stores one profile per contact.`,
+        architecture: `Deterministic batch-analysis pipeline builds and verifies individual tone profiles prior to triage use.`,
+        humanLoop: `Profiles are verified against real sent messages and remain inspectable before activation.`,
+        businessValue: `Ensures automated executive drafts sound authentic rather than generic or robotic.`
+      },
+      {
+        id: `YLD-24`,
+        name: `Inbox Triage`,
+        domain: `Email & Customer Service`,
+        autonomy: `AI Assistants`,
+        workflowType: `One answer`,
+        origin: `SME agent ladder · Level 1 · Simple`,
+        maturity: `Live Demo`,
+        coreFunction: `Reads an incoming email in one AI call, classifies category and urgency, extracts key details, suggests the right owner, and drafts a reply.`,
+        architecture: `Single-call structured extraction and reply generation designed as the entry tier of the SME agent ladder.`,
+        humanLoop: `A person approves the routing suggestion and edits or sends the drafted reply.`,
+        businessValue: `Gives small teams instant inbox prioritisation with minimal setup complexity.`
+      },
+      {
+        id: `YLD-25`,
+        name: `Helpdesk Triage`,
+        domain: `Email & Customer Service`,
+        autonomy: `AI Assistants`,
+        workflowType: `One answer`,
+        origin: `Departments: IT & Security · Prompt agent`,
+        maturity: `Live Demo`,
+        coreFunction: `Classifies an IT ticket, assigns priority, and suggests first-line troubleshooting steps before escalating.`,
+        architecture: `One system prompt and one API model call with no external tool execution or server overhead.`,
+        humanLoop: `IT analysts confirm priority and execute or escalate the suggested fixes.`,
+        businessValue: `Accelerates first-line IT resolution and standardises ticket categorisation.`
+      },
+      {
+        id: `YLD-26`,
+        name: `Customer Reply Drafter`,
+        domain: `Email & Customer Service`,
+        autonomy: `AI Assistants`,
+        workflowType: `One answer`,
+        origin: `Departments: Customer Service · Prompt agent`,
+        maturity: `Live Demo`,
+        coreFunction: `Drafts a clear, friendly response to an incoming customer email ready for agent approval.`,
+        architecture: `Single system prompt and single API call optimised for tone clarity and empathy.`,
+        humanLoop: `Human agent checks accuracy and clicks send.`,
+        businessValue: `Improves response consistency and reduces drafting fatigue across customer care teams.`
+      },
+      {
+        id: `YLD-27`,
+        name: `Complaint Handler`,
+        domain: `Email & Customer Service`,
+        autonomy: `AI Assistants`,
+        workflowType: `One answer`,
+        origin: `Departments: Customer Service · Prompt agent`,
+        maturity: `Live Demo`,
+        coreFunction: `Structures a customer complaint by assessing severity, identifying root-cause questions, proposing remedy options, and flagging escalation triggers.`,
+        architecture: `Single-prompt analytical template returning a consistent complaint-handling brief.`,
+        humanLoop: `Service managers review the structured brief and select the appropriate remedy.`,
+        businessValue: `Ensures sensitive complaints are handled systematically and escalated before reputational damage occurs.`
+      },
+      {
+        id: `YLD-28`,
+        name: `Feedback Analyser`,
+        domain: `Email & Customer Service`,
+        autonomy: `AI Assistants`,
+        workflowType: `One answer`,
+        origin: `Departments: Customer Service · Prompt agent`,
+        maturity: `Live Demo`,
+        coreFunction: `Extracts recurring themes, overall sentiment, and actionable quick wins across batches of customer reviews or survey comments.`,
+        architecture: `Single-prompt synthesis over pasted or batched customer feedback text.`,
+        humanLoop: `Outputs inform product and service improvement meetings led by team leads.`,
+        businessValue: `Turns scattered qualitative feedback into clear operational priorities in minutes.`
+      },
+
+      // 3. FINANCE & ADMIN (13)
+      {
+        id: `YLD-29`,
+        name: `Invoice Processing`,
+        domain: `Finance & Admin`,
+        autonomy: `Automations`,
+        workflowType: `Fixed steps`,
+        origin: `Standalone solutions · Invoice Processing`,
+        maturity: `Live Demo`,
+        coreFunction: `Monitors an invoice inbox, extracts fields with AI (requiring every figure to appear verbatim in the source), runs ERP checks, routes value-based approvals, and queues payments.`,
+        architecture: `Fixed deterministic checks validate supplier, VAT number and rate, arithmetic sums, duplicates, purchase order, value, and goods received against the ERP.`,
+        humanLoop: `Approvals route by value threshold to authorised staff; approved invoices wait in a payments queue (simulated in demo).`,
+        businessValue: `Cuts accounts payable processing effort while enforcing strict three-way match controls.`
+      },
+      {
+        id: `YLD-30`,
+        name: `Contract Signing`,
+        domain: `Finance & Admin`,
+        autonomy: `Automations`,
+        workflowType: `Fixed steps`,
+        origin: `Core Agents · Self-hosted e-signature`,
+        maturity: `Core Solution`,
+        coreFunction: `Automates self-hosted electronic contract signing directly from the CRM deal record.`,
+        architecture: `Deterministic workflow generates agreement packages from CRM fields, dispatches signature links, and logs signed PDFs back to the record.`,
+        humanLoop: `Account owners trigger dispatch and receive verified completion notifications.`,
+        businessValue: `Keeps contract execution and sensitive client agreements under self-hosted control without third-party SaaS lock-in.`
+      },
+      {
+        id: `YLD-31`,
+        name: `ERP Data Sync`,
+        domain: `Finance & Admin`,
+        autonomy: `Automations`,
+        workflowType: `Fixed steps`,
+        origin: `Core Agents · Data integration`,
+        maturity: `Core Solution`,
+        coreFunction: `Keeps the operational ERP system and reporting database synchronised on a reliable schedule.`,
+        architecture: `Fixed extraction, transformation, and reconciliation steps maintain data parity between live transactions and analytics views.`,
+        humanLoop: `Sync exceptions trigger automated alerts for systems administrators.`,
+        businessValue: `Eliminates manual CSV exports and ensures leadership dashboards reflect current operational truth.`
+      },
+      {
+        id: `YLD-32`,
+        name: `FNOL intake & policy check`,
+        domain: `Finance & Admin`,
+        autonomy: `Automations`,
+        workflowType: `Fixed steps`,
+        origin: `Insurance claims pack · Agent 1`,
+        maturity: `Live Demo`,
+        coreFunction: `Extracts excess, policy limits, and endorsements from a policy and claim notification - each paired with its exact source quote - then checks cover via fixed rules.`,
+        architecture: `Deterministic rules test policy cover and thresholds, flag missing evidence documents, and draft the broker request.`,
+        humanLoop: `Handlers review flagged gaps and approve outbound broker documentation requests.`,
+        businessValue: `Speeds up First Notification of Loss triage while ensuring policy exclusions and missing documents are caught immediately.`
+      },
+      {
+        id: `YLD-33`,
+        name: `Schedule of Loss builder`,
+        domain: `Finance & Admin`,
+        autonomy: `Automations`,
+        workflowType: `Fixed steps`,
+        origin: `Insurance claims pack · Agent 2`,
+        maturity: `Live Demo`,
+        coreFunction: `Converts receipts, quotes, and photo notes into a categorised draft Schedule of Loss verified against rules.`,
+        architecture: `Fixed rules validate arithmetic, assign categories via keyword tables, flag duplicates and low-confidence extractions, and reconcile totals against the claim estimate.`,
+        humanLoop: `Claims handlers inspect flagged low-confidence items and duplicates before finalising the schedule.`,
+        businessValue: `Saves hours of manual spreadsheet entry on multi-item property or commercial claims.`
+      },
+      {
+        id: `YLD-34`,
+        name: `Insurer chase`,
+        domain: `Finance & Admin`,
+        autonomy: `Automations`,
+        workflowType: `Fixed steps`,
+        origin: `Insurance claims pack · Agent 4`,
+        maturity: `Live Demo`,
+        coreFunction: `Scans claim milestones against target working days via fixed rules, sets status, and uses AI to draft a polite-but-firm chase email.`,
+        architecture: `Calendar and SLA rules calculate overdue milestones deterministically before invoking AI purely for tone-calibrated email drafting.`,
+        humanLoop: `A person reviews and approves every chase email before dispatch (simulated send in demo).`,
+        businessValue: `Prevents claims from stalling silently while maintaining professional insurer relationships.`
+      },
+      {
+        id: `YLD-35`,
+        name: `Adjuster match & Briefing Pack`,
+        domain: `Finance & Admin`,
+        autonomy: `Automations`,
+        workflowType: `Fixed steps`,
+        origin: `Insurance claims pack · Agent 5`,
+        maturity: `Live Demo`,
+        coreFunction: `Ranks loss adjusters using transparent deterministic scoring (region, specialism, authority, capacity, availability) and drafts an evidence-cited Case Briefing Pack.`,
+        architecture: `Transparent scoring matrix handles all ranking logic; AI compiles the briefing document citing source evidence.`,
+        humanLoop: `Dispatch of the selected adjuster and briefing pack is strictly human-approved (simulated in demo).`,
+        businessValue: `Matches complex claims to the right specialist faster with a defensible, auditable selection trail.`
+      },
+      {
+        id: `YLD-36`,
+        name: `Invoice Capture`,
+        domain: `Finance & Admin`,
+        autonomy: `Automations`,
+        workflowType: `Fixed steps`,
+        origin: `SME agent ladder · Level 2 · Agent with tools`,
+        maturity: `Live Demo`,
+        coreFunction: `Extracts structured fields from a supplier invoice PDF and runs deterministic UK VAT and duplicate validation.`,
+        architecture: `Fixed rule engine verifies net + VAT = gross, valid UK VAT rates, VAT registration format, and duplicate invoice numbers before filing.`,
+        humanLoop: `Valid invoices are filed automatically; doubtful or non-compliant ones are held for finance review.`,
+        businessValue: `Prevents arithmetic errors, invalid VAT claims, and duplicate supplier payments.`
+      },
+      {
+        id: `YLD-37`,
+        name: `Late Payment Chaser`,
+        domain: `Finance & Admin`,
+        autonomy: `Automations`,
+        workflowType: `Fixed steps`,
+        origin: `SME agent ladder · Level 3 · Scheduled workflow`,
+        maturity: `Live Demo`,
+        coreFunction: `Identifies overdue invoices, computes statutory late-payment interest and compensation from editable rules, and drafts friendly, firm, or final reminder emails.`,
+        architecture: `Scheduled rule engine computes days overdue and statutory entitlements deterministically, selecting tone tier before drafting.`,
+        humanLoop: `Nothing is sent automatically; finance staff review and release drafted chasers.`,
+        businessValue: `Improves cashflow discipline and protects statutory recovery rights without awkward manual calculations.`
+      },
+      {
+        id: `YLD-38`,
+        name: `Numbers Explainer`,
+        domain: `Finance & Admin`,
+        autonomy: `AI Assistants`,
+        workflowType: `One answer`,
+        origin: `Departments: C-Suite · Prompt agent`,
+        maturity: `Live Demo`,
+        coreFunction: `Translates financial figures and management accounts into plain English and highlights variances worth questioning.`,
+        architecture: `One system prompt and one API model call with zero server footprint.`,
+        humanLoop: `Supports executive preparation ahead of board or finance reviews.`,
+        businessValue: `Helps non-financial leaders grasp key drivers and risks quickly.`
+      },
+      {
+        id: `YLD-39`,
+        name: `Invoice Checker`,
+        domain: `Finance & Admin`,
+        autonomy: `AI Assistants`,
+        workflowType: `One answer`,
+        origin: `Departments: Finance · Prompt agent`,
+        maturity: `Live Demo`,
+        coreFunction: `Extracts key fields from pasted invoice text and flags anomalies or missing details prior to payment.`,
+        architecture: `Lightweight single-prompt check via API without full ERP integration.`,
+        humanLoop: `Finance clerks verify flagged anomalies before entering the invoice for payment.`,
+        businessValue: `Provides an instant second pair of eyes for ad-hoc or unusual supplier bills.`
+      },
+      {
+        id: `YLD-40`,
+        name: `Late Payment Chaser (prompt version)`,
+        domain: `Finance & Admin`,
+        autonomy: `AI Assistants`,
+        workflowType: `One answer`,
+        origin: `Departments: Finance · Prompt agent`,
+        maturity: `Live Demo`,
+        coreFunction: `Drafts a polite-to-firm payment reminder tailored to how many days overdue an invoice is.`,
+        architecture: `One system prompt and one API model call with zero persistent state.`,
+        humanLoop: `User copies, checks, and sends the drafted reminder from their own email client.`,
+        businessValue: `Gives small finance teams instant, tactful credit-control wording on demand.`
+      },
+      {
+        id: `YLD-41`,
+        name: `Expense Policy Checker`,
+        domain: `Finance & Admin`,
+        autonomy: `AI Assistants`,
+        workflowType: `One answer`,
+        origin: `Departments: Finance · Prompt agent`,
+        maturity: `Live Demo`,
+        coreFunction: `Checks an employee expense claim against company policy rules and highlights items requiring manager approval.`,
+        architecture: `Single-prompt policy comparison via API returning structured exception notes.`,
+        humanLoop: `Finance approvers make the final reimbursement decision on flagged items.`,
+        businessValue: `Speeds up month-end expense audits and enforces consistent policy interpretation.`
+      },
+
+      // 4. SALES & MARKETING (9)
+      {
+        id: `YLD-42`,
+        name: `Customer Data Enrichment`,
+        domain: `Sales & Marketing`,
+        autonomy: `Automations`,
+        workflowType: `Fixed steps`,
+        origin: `Trade distribution · Solutions`,
+        maturity: `Live Demo`,
+        coreFunction: `Fills gaps in CRM customer records from public company information while protecting existing verified entries.`,
+        architecture: `Strict rules allow only empty fields to be populated, require contact details to appear verbatim in the source, and flag conflicts rather than overwriting.`,
+        humanLoop: `A person reviews proposed enrichments and applies approved updates to the CRM.`,
+        businessValue: `Improves CRM completeness for segmentation and outreach without corrupting trusted customer data.`
+      },
+      {
+        id: `YLD-43`,
+        name: `Product & Catalogue Data`,
+        domain: `Sales & Marketing`,
+        autonomy: `Automations`,
+        workflowType: `Fixed steps`,
+        origin: `Trade distribution · Solutions`,
+        maturity: `Live Demo`,
+        coreFunction: `Drafts descriptions, specifications, SEO titles, keywords, and photography briefs for thin product records, scoring completeness before and after.`,
+        architecture: `Fixed enrichment pipeline evaluates record completeness deterministically and stages AI-authored attributes for review.`,
+        humanLoop: `Records are saved to the live catalogue only after human approval.`,
+        businessValue: `Transforms sparse supplier spreadsheets into conversion-ready e-commerce and trade catalogues.`
+      },
+      {
+        id: `YLD-44`,
+        name: `Sales Intelligence`,
+        domain: `Sales & Marketing`,
+        autonomy: `Automations`,
+        workflowType: `Fixed steps`,
+        origin: `Trade distribution · Solutions`,
+        maturity: `Live Demo`,
+        coreFunction: `Scores every account from 12 months of order history using SQL (lapsed, declining, growing, cross-sell gaps) and uses AI to write the next action and opening line.`,
+        architecture: `SQL computes all account health metrics deterministically; AI is restricted to phrasing recommendations from those computed facts.`,
+        humanLoop: `Account managers review daily priority lists and decide which outreach to execute.`,
+        businessValue: `Focuses sales teams on real revenue retention and expansion signals rather than guesswork.`
+      },
+      {
+        id: `YLD-45`,
+        name: `Yield CRM`,
+        domain: `Sales & Marketing`,
+        autonomy: `Automations`,
+        workflowType: `Fixed steps`,
+        origin: `Core Agents · CRM workspace`,
+        maturity: `Core Solution`,
+        coreFunction: `Centralises deals, client documents, operational tasks, and helpdesk records in an integrated self-hosted workspace.`,
+        architecture: `Structured relational workflow connecting commercial pipelines with downstream contract signing and support.`,
+        humanLoop: `Sales and delivery teams manage deals, tasks, and approvals within unified permissions.`,
+        businessValue: `Eliminates data silos between sales pipelines, contract execution, and post-sale support.`
+      },
+      {
+        id: `YLD-46`,
+        name: `Quote Automation`,
+        domain: `Sales & Marketing`,
+        autonomy: `Automations`,
+        workflowType: `Fixed steps`,
+        origin: `Trade distribution · AI Agents & Bespoke`,
+        maturity: `Live Demo`,
+        coreFunction: `Converts an incoming customer enquiry email into a structured quote by matching wording to catalogue items against database rules.`,
+        architecture: `AI maps informal customer wording to SKU codes; all eligibility, discount tiers, and margin floors come strictly from the database.`,
+        humanLoop: `Any unmatched line item or quote falling below the floor threshold routes immediately to a person.`,
+        businessValue: `Accelerates trade quote turnaround from hours to minutes while safeguarding commercial rules.`
+      },
+      {
+        id: `YLD-47`,
+        name: `Lead Qualifier`,
+        domain: `Sales & Marketing`,
+        autonomy: `AI Assistants`,
+        workflowType: `One answer`,
+        origin: `Departments: Sales & Marketing · Prompt agent`,
+        maturity: `Live Demo`,
+        coreFunction: `Scores an inbound enquiry, identifies buying signals, and suggests the next best commercial action.`,
+        architecture: `One system prompt and one API model call delivering structured qualification notes.`,
+        humanLoop: `Sales reps confirm qualification priority and choose how to follow up.`,
+        businessValue: `Helps sales teams prioritise high-intent enquiries immediately.`
+      },
+      {
+        id: `YLD-48`,
+        name: `Proposal Outliner`,
+        domain: `Sales & Marketing`,
+        autonomy: `AI Assistants`,
+        workflowType: `One answer`,
+        origin: `Departments: Sales & Marketing · Prompt agent`,
+        maturity: `Live Demo`,
+        coreFunction: `Creates a structured, client-tailored proposal outline from brief discovery call notes.`,
+        architecture: `Single prompt converts rough call notes into sectioned proposal headings, objectives, and scope points.`,
+        humanLoop: `Consultants or account directors flesh out and verify commercial details before sending.`,
+        businessValue: `Eliminates blank-page friction immediately after discovery meetings.`
+      },
+      {
+        id: `YLD-49`,
+        name: `Content Drafter`,
+        domain: `Sales & Marketing`,
+        autonomy: `AI Assistants`,
+        workflowType: `One answer`,
+        origin: `Departments: Sales & Marketing · Prompt agent`,
+        maturity: `Live Demo`,
+        coreFunction: `Drafts a LinkedIn post and a short accompanying email blurb from a topic, case study, or announcement.`,
+        architecture: `Single-call content formatter tuned for B2B clarity and concise social engagement.`,
+        humanLoop: `Marketing or leadership reviews and schedules the final copy.`,
+        businessValue: `Maintains steady thought-leadership output with minimal editorial overhead.`
+      },
+      {
+        id: `YLD-50`,
+        name: `Sales Intelligence (agent draft)`,
+        domain: `Sales & Marketing`,
+        autonomy: `Unscoped Draft`,
+        workflowType: `Not classified`,
+        origin: `Inactive draft in n8n · Agent Status`,
+        maturity: `Inactive Draft`,
+        coreFunction: `Placeholder entry in the n8n workflow environment awaiting formal scoping; no operational description is defined yet.`,
+        architecture: `Currently an inactive agent workflow skeleton without verified tool definitions or rules.`,
+        humanLoop: `Not active in production; distinct from the live SQL-backed Sales Intelligence automation.`,
+        businessValue: `Reserves future capacity for an interactive sales-intelligence agent variant.`
+      },
+
+      // 5. PEOPLE, COMPLIANCE & OPERATIONS (20)
+      {
+        id: `YLD-51`,
+        name: `People Lifecycle`,
+        domain: `People, Compliance & Operations`,
+        autonomy: `AI Assistants`,
+        workflowType: `One answer`,
+        origin: `Standalone solutions · Onboarding & offboarding`,
+        maturity: `Live Demo`,
+        coreFunction: `Builds role-based starter/leaver checklists, collects documents, sets role profiles for professional practices (law, accountancy, vets, dentists, GP surgeries), revokes access, and drafts welcome, handover, and exit briefs.`,
+        architecture: `Fixed rules assemble checklists and access steps; AI drafts tailored welcome emails, handover briefs, and exit summaries.`,
+        humanLoop: `Fixed checks and a designated person approve every communication and access action.`,
+        businessValue: `Prevents missed access revocations on offboarding and delivers consistent onboarding across regulated practices.`
+      },
+      {
+        id: `YLD-52`,
+        name: `Break Glass`,
+        domain: `People, Compliance & Operations`,
+        autonomy: `AI Assistants`,
+        workflowType: `One answer`,
+        origin: `Standalone solutions · Emergency handover`,
+        maturity: `Live Demo`,
+        coreFunction: `Maintains a check-in timer and operational runbook of where critical assets are kept; if an owner cannot be reached, drafts tailored handover emails per trusted contact with Vaultwarden access.`,
+        architecture: `Deterministic dead-man check-in timer pairs with single-pass AI drafting of contact-specific handover instructions.`,
+        humanLoop: `Dual-control safeguard: a second trusted person must explicitly release each handover email.`,
+        businessValue: `Protects business continuity if a founder or key infrastructure owner is unexpectedly incapacitated.`
+      },
+      {
+        id: `YLD-53`,
+        name: `Meeting Notes & Actions`,
+        domain: `People, Compliance & Operations`,
+        autonomy: `AI Assistants`,
+        workflowType: `One answer`,
+        origin: `Core Agents · Meeting intelligence`,
+        maturity: `Core Solution`,
+        coreFunction: `Produces structured summaries, key decisions, and assigned actions directly from meeting recordings.`,
+        architecture: `Processes meeting transcripts through a structured summarisation and action-extraction prompt.`,
+        humanLoop: `Meeting attendees verify owners and deadlines before circulating minutes.`,
+        businessValue: `Eliminates post-meeting admin and ensures agreed actions are never lost.`
+      },
+      {
+        id: `YLD-54`,
+        name: `Compliance Co-pilot`,
+        domain: `People, Compliance & Operations`,
+        autonomy: `AI Assistants`,
+        workflowType: `One answer`,
+        origin: `Core Agents · Cyber Essentials`,
+        maturity: `Core Solution`,
+        coreFunction: `Assists teams in navigating Cyber Essentials requirements, drafting policies, and organising supporting compliance evidence.`,
+        architecture: `Grounded guidance assistant tailored to UK Cyber Essentials controls and documentation templates.`,
+        humanLoop: `Compliance leads review drafted policies and upload verified technical evidence.`,
+        businessValue: `Reduces external consultancy dependency during annual Cyber Essentials readiness.`
+      },
+      {
+        id: `YLD-55`,
+        name: `Compliance agent (Cyber Essentials)`,
+        domain: `People, Compliance & Operations`,
+        autonomy: `Agentic AI`,
+        workflowType: `Goal-led`,
+        origin: `Standalone solutions · Compliance`,
+        maturity: `Live Demo`,
+        coreFunction: `First-class n8n Agent with tools that reads current Cyber Essentials evidence state, explains compliance posture, and proposes targeted evidence requests.`,
+        architecture: `Goal-led agent inspects live store state; fixed rules decide pass, fail, or unknown, and proposals are validated in code - falling back to a scripted answer on any failure.`,
+        humanLoop: `A person must approve every proposed evidence-request email before anything is sent.`,
+        businessValue: `Turns static compliance spreadsheets into an active, auditable readiness tracker with zero autonomous risk.`
+      },
+      {
+        id: `YLD-56`,
+        name: `HR & Leave Assistant`,
+        domain: `People, Compliance & Operations`,
+        autonomy: `AI Agents`,
+        workflowType: `Picks a tool`,
+        origin: `SME agent ladder · Level 4 · Knowledge + actions`,
+        maturity: `Live Demo`,
+        coreFunction: `Interprets staff requests and chooses the appropriate tool: a handbook-grounded policy answer, a pro-rata holiday calculator, or a dated new-starter checklist.`,
+        architecture: `Tool-selecting AI agent routes between RAG handbook search and deterministic calculation/checklist tools, with fixed rules checking outputs.`,
+        humanLoop: `Calculated holiday entitlements and checklists follow verified company formulas for HR confirmation.`,
+        businessValue: `Removes repetitive policy and leave queries from HR while guaranteeing accurate pro-rata maths.`
+      },
+      {
+        id: `YLD-57`,
+        name: `Admin Crew`,
+        domain: `People, Compliance & Operations`,
+        autonomy: `Multi-Agent Systems`,
+        workflowType: `Team of agents`,
+        origin: `SME agent ladder · Level 5 · Multi-agent crew`,
+        maturity: `Live Demo`,
+        coreFunction: `A coordinator splits a plain-English request into discrete jobs, looks up specialist agents in a registry table, delegates each job, writes an action digest, and logs an audit trail.`,
+        architecture: `Hierarchical coordinator-specialist architecture with registry-driven routing and per-agent usage telemetry logging.`,
+        humanLoop: `Compiles a clear digest highlighting exactly what was completed and what requires human approval.`,
+        businessValue: `Handles cross-functional operational requests end-to-end with complete transparency and auditability.`
+      },
+      {
+        id: `YLD-58`,
+        name: `Board Briefing Writer`,
+        domain: `People, Compliance & Operations`,
+        autonomy: `AI Assistants`,
+        workflowType: `One answer`,
+        origin: `Departments: C-Suite · Prompt agent`,
+        maturity: `Live Demo`,
+        coreFunction: `Turns rough departmental updates into a crisp one-page board brief highlighting the specific decisions required.`,
+        architecture: `One system prompt and one API call with no external tools or server load.`,
+        humanLoop: `Executives refine narrative emphasis prior to board pack distribution.`,
+        businessValue: `Standardises board reporting and keeps leadership meetings focused on decisions rather than status reading.`
+      },
+      {
+        id: `YLD-59`,
+        name: `Decision Analyst`,
+        domain: `People, Compliance & Operations`,
+        autonomy: `AI Assistants`,
+        workflowType: `One answer`,
+        origin: `Departments: C-Suite · Prompt agent`,
+        maturity: `Live Demo`,
+        coreFunction: `Structures complex strategic choices into clear options, trade-offs, a recommendation, and the conditions that would reverse it.`,
+        architecture: `Single-prompt structured reasoning framework via API.`,
+        humanLoop: `Decision-makers challenge assumptions and test reversal triggers before committing.`,
+        businessValue: `Elevates executive decision memos and reduces confirmation bias.`
+      },
+      {
+        id: `YLD-60`,
+        name: `Risk & Pre-mortem`,
+        domain: `People, Compliance & Operations`,
+        autonomy: `AI Assistants`,
+        workflowType: `One answer`,
+        origin: `Departments: C-Suite · Prompt agent`,
+        maturity: `Live Demo`,
+        coreFunction: `Assumes a planned initiative failed, works backwards to identify plausible failure modes, and proposes early-warning indicators and mitigations.`,
+        architecture: `One system prompt and one API model call focused on adversarial pre-mortem analysis.`,
+        humanLoop: `Project sponsors assign owners to the surfaced early warnings and mitigations.`,
+        businessValue: `Surfaces blind spots before budgets and delivery timelines are committed.`
+      },
+      {
+        id: `YLD-61`,
+        name: `Access Request Reviewer`,
+        domain: `People, Compliance & Operations`,
+        autonomy: `AI Assistants`,
+        workflowType: `One answer`,
+        origin: `Departments: IT & Security · Prompt agent`,
+        maturity: `Live Demo`,
+        coreFunction: `Evaluates an IT system access request against least-privilege principles and recommends approve, query, or decline.`,
+        architecture: `Single-prompt security review helper via API with no direct directory permissions.`,
+        humanLoop: `A human IT administrator must confirm and provision any recommended access change.`,
+        businessValue: `Prevents privilege creep and speeds up routine access governance reviews.`
+      },
+      {
+        id: `YLD-62`,
+        name: `Incident Summariser`,
+        domain: `People, Compliance & Operations`,
+        autonomy: `AI Assistants`,
+        workflowType: `One answer`,
+        origin: `Departments: IT & Security · Prompt agent`,
+        maturity: `Live Demo`,
+        coreFunction: `Converts messy technical incident logs and chat notes into a clear timeline, impact statement, remediation actions, and a customer-ready update.`,
+        architecture: `One system prompt and one API call structuring chronological incident artefacts.`,
+        humanLoop: `Incident commanders verify timestamps and approve the external status wording.`,
+        businessValue: `Cuts post-incident review time and ensures clear, calm stakeholder communication during outages.`
+      },
+      {
+        id: `YLD-63`,
+        name: `HR Policy Assistant`,
+        domain: `People, Compliance & Operations`,
+        autonomy: `AI Assistants`,
+        workflowType: `One answer`,
+        origin: `Departments: People & HR · Prompt agent`,
+        maturity: `Live Demo`,
+        coreFunction: `Answers everyday staff policy questions from an example policy set and clearly signals when a query must be handed over to a human HR specialist.`,
+        architecture: `Single system prompt with explicit escalation boundaries for sensitive or disciplinary matters.`,
+        humanLoop: `Sensitive or ambiguous employee matters route immediately to HR personnel.`,
+        businessValue: `Reduces routine handbook questions while keeping delicate people issues strictly human-led.`
+      },
+      {
+        id: `YLD-64`,
+        name: `Job Advert Writer`,
+        domain: `People, Compliance & Operations`,
+        autonomy: `AI Assistants`,
+        workflowType: `One answer`,
+        origin: `Departments: People & HR · Prompt agent`,
+        maturity: `Live Demo`,
+        coreFunction: `Transforms a rough hiring manager brief into an inclusive, clearly structured job advertisement.`,
+        architecture: `Single-prompt recruitment copywriter removing jargon and exclusionary phrasing.`,
+        humanLoop: `Hiring managers and HR approve role specifics before posting.`,
+        businessValue: `Accelerates recruitment launches and improves candidate clarity and diversity.`
+      },
+      {
+        id: `YLD-65`,
+        name: `Onboarding Planner`,
+        domain: `People, Compliance & Operations`,
+        autonomy: `AI Assistants`,
+        workflowType: `One answer`,
+        origin: `Departments: People & HR · Prompt agent`,
+        maturity: `Live Demo`,
+        coreFunction: `Builds a role-specific 30-day onboarding schedule for a new starter.`,
+        architecture: `One system prompt and one API call generating milestone-based induction plans.`,
+        humanLoop: `Line managers customise buddy assignments and check-in dates.`,
+        businessValue: `Gives every new joiner a structured first month without reinventing induction plans.`
+      },
+      {
+        id: `YLD-66`,
+        name: `SOP Writer`,
+        domain: `People, Compliance & Operations`,
+        autonomy: `AI Assistants`,
+        workflowType: `One answer`,
+        origin: `Departments: Operations · Prompt agent`,
+        maturity: `Live Demo`,
+        coreFunction: `Turns an informal process description into a clear, numbered Standard Operating Procedure.`,
+        architecture: `Single-prompt documentation assistant enforcing consistent prerequisites, steps, and verification checks.`,
+        humanLoop: `Process owners validate technical accuracy before publishing to the operations manual.`,
+        businessValue: `Captures tribal operational knowledge quickly so processes become repeatable and trainable.`
+      },
+      {
+        id: `YLD-67`,
+        name: `Meeting Actions Extractor`,
+        domain: `People, Compliance & Operations`,
+        autonomy: `AI Assistants`,
+        workflowType: `One answer`,
+        origin: `Departments: Operations · Prompt agent`,
+        maturity: `Live Demo`,
+        coreFunction: `Extracts explicit decisions, action items, and named owners from raw meeting notes or transcripts.`,
+        architecture: `One system prompt and one API call focused on structured action-table extraction.`,
+        humanLoop: `Facilitators confirm owners and due dates before sharing with participants.`,
+        businessValue: `Increases post-meeting accountability with near-zero administrative effort.`
+      },
+      {
+        id: `YLD-68`,
+        name: `Risk Register Assistant`,
+        domain: `People, Compliance & Operations`,
+        autonomy: `AI Assistants`,
+        workflowType: `One answer`,
+        origin: `Departments: Operations · Prompt agent`,
+        maturity: `Live Demo`,
+        coreFunction: `Converts a plainly described operational concern into a formal risk register entry with likelihood, impact, and practical mitigations.`,
+        architecture: `Single-prompt governance formatter aligning informal risks to standard scoring dimensions.`,
+        humanLoop: `Risk owners verify likelihood/impact ratings and add the entry to the live register.`,
+        businessValue: `Lowers the barrier for frontline teams to log and mitigate operational risks early.`
+      },
+      {
+        id: `YLD-69`,
+        name: `Compliance Deadline Watcher`,
+        domain: `People, Compliance & Operations`,
+        autonomy: `Automations`,
+        workflowType: `Fixed steps`,
+        origin: `Standalone · Deadline Watcher`,
+        maturity: `Live Demo`,
+        coreFunction: `Turns core company dates (year end, VAT quarters, payroll, review dates) into every UK statutory deadline (VAT, PAYE, Companies House, Corporation Tax, ICO, pensions) plus custom renewals.`,
+        architecture: `Fixed rules compute all statutory dates and trigger reminders at 30, 14, 7, and 1 days; AI only rewords the weekly digest, and a hard check rejects any date not present in the computed list.`,
+        humanLoop: `Deterministic date validation guarantees AI cannot hallucinate or alter statutory filing deadlines.`,
+        businessValue: `Eliminates late-filing penalties across UK corporate and tax obligations.`
+      },
+      {
+        id: `YLD-70`,
+        name: `Subcontractor Insurance & RAMS Tracker`,
+        domain: `People, Compliance & Operations`,
+        autonomy: `Unscoped Draft`,
+        workflowType: `Not classified`,
+        origin: `Inactive draft in n8n · Agent Status`,
+        maturity: `Inactive Draft`,
+        coreFunction: `Placeholder entry in the n8n workflow environment awaiting formal scoping; no operational description is defined yet.`,
+        architecture: `Currently an inactive workflow skeleton without verified rules or document checks.`,
+        humanLoop: `Not active in production; requires Discovery scoping before classification.`,
+        businessValue: `Reserves future capacity for tracking subcontractor insurance certificates and Risk Assessments & Method Statements.`
+      },
+
+      // 6. BESPOKE, CONCEPTS & DRAFTS (9)
+      {
+        id: `YLD-71`,
+        name: `AI Agents & Bespoke Projects`,
+        domain: `Bespoke, Concepts & Drafts`,
+        autonomy: `AI Agents`,
+        workflowType: `Picks a tool`,
+        origin: `Solutions · Discovery Day scoped build`,
+        maturity: `Core Solution`,
+        coreFunction: `Custom-engineered agents, tool integrations, and multi-step operational automations scoped collaboratively during a dedicated Discovery Day.`,
+        architecture: `Tailored to the client's existing ERP, CRM, and document stack using Yield's modular n8n, RAG, and deterministic guardrail architecture.`,
+        humanLoop: `Built with explicit approval gates, fallback behaviour, and operational handoffs defined during Discovery.`,
+        businessValue: `Solves high-value, organisation-specific bottlenecks that off-the-shelf software cannot address.`
+      },
+      {
+        id: `YLD-72`,
+        name: `Persona Import`,
+        domain: `Bespoke, Concepts & Drafts`,
+        autonomy: `Automations`,
+        workflowType: `Fixed steps`,
+        origin: `Standalone solutions · Persona Import`,
+        maturity: `Live Demo`,
+        coreFunction: `Scrubs sensitive identifiers (emails, phone, card, NI, and bank numbers) via fixed rules, then condenses pasted memory text into a structured profile with a source quote for every line.`,
+        architecture: `Deterministic regex/PII scrubbing executes strictly before any AI summarisation call.`,
+        humanLoop: `Users explicitly keep or drop every condensed profile item before anything is saved.`,
+        businessValue: `Enables safe onboarding of executive context and preferences without leaking personal or banking data.`
+      },
+      {
+        id: `YLD-73`,
+        name: `Model Lab`,
+        domain: `Bespoke, Concepts & Drafts`,
+        autonomy: `Automations`,
+        workflowType: `Fixed steps`,
+        origin: `Standalone solutions · Model Lab`,
+        maturity: `Live Demo`,
+        coreFunction: `Runs the exact same prompt or task across multiple AI models side by side, displaying each response, latency, and token consumption scaled to monthly volumes.`,
+        architecture: `Deterministic benchmarking harness - a comparison and evaluation tool rather than an acting agent.`,
+        humanLoop: `Engineers and stakeholders compare quality-versus-latency trade-offs directly before choosing a production model.`,
+        businessValue: `Takes guesswork out of model selection and ensures workloads run on the leanest model that meets quality bars.`
+      },
+      {
+        id: `YLD-74`,
+        name: `Idea to agent builder`,
+        domain: `Bespoke, Concepts & Drafts`,
+        autonomy: `Automations`,
+        workflowType: `Fixed steps`,
+        origin: `Platform & dashboard · Agent Ideas`,
+        maturity: `Live Demo`,
+        coreFunction: `Refines an automation idea's problem statement with AI (retaining before/after history) and generates a working n8n workflow skeleton, marking the idea built.`,
+        architecture: `Fixed scaffolding pipeline converts structured idea specifications into valid n8n workflow JSON templates.`,
+        humanLoop: `Developers inspect, configure credentials, and test the generated skeleton before enabling it.`,
+        businessValue: `Accelerates prototyping from operational idea to testable n8n workflow.`
+      },
+      {
+        id: `YLD-75`,
+        name: `Acquisition summary`,
+        domain: `Bespoke, Concepts & Drafts`,
+        autonomy: `AI Assistants`,
+        workflowType: `One answer`,
+        origin: `Departments: concepts · Prompt concept`,
+        maturity: `Concept`,
+        coreFunction: `Compiles material submitted by an acquisition prospect and produces a structured analysis, valuation considerations, missing information list, and areas of concern.`,
+        architecture: `Concept-stage prompt workflow operating over an acquisition document store.`,
+        humanLoop: `M&A advisors verify all figures and investigate flagged gaps directly with the prospect.`,
+        businessValue: `Speeds up early-stage deal screening and standardises initial investment memos.`
+      },
+      {
+        id: `YLD-76`,
+        name: `Due Diligence organiser`,
+        domain: `Bespoke, Concepts & Drafts`,
+        autonomy: `AI Agents`,
+        workflowType: `Picks a tool`,
+        origin: `Departments: concepts · Concept agent`,
+        maturity: `Concept`,
+        coreFunction: `Tracks supplied due diligence documents, identifies gaps, coordinates with a chasing agent, and compiles a weekly summary of received versus missing items.`,
+        architecture: `Concept-stage tool-using agent combining a document tracker, gap detector, and scheduled chasing workflow.`,
+        humanLoop: `Deal leads approve external chasing lists and review weekly readiness summaries.`,
+        businessValue: `Keeps multi-party due diligence data rooms moving without manual spreadsheet chasing.`
+      },
+      {
+        id: `YLD-77`,
+        name: `Company integration`,
+        domain: `Bespoke, Concepts & Drafts`,
+        autonomy: `AI Agents`,
+        workflowType: `Picks a tool`,
+        origin: `Departments: concepts · Concept agent`,
+        maturity: `Concept`,
+        coreFunction: `Coordinates post-acquisition integration tasks by maintaining the roll-out sheet, sending owner reminders, and producing weekly completion summaries.`,
+        architecture: `Concept-stage tool-selecting agent updating structured trackers and triggering scheduled owner nudges.`,
+        humanLoop: `Integration leads oversee milestone sign-offs and resolve escalated overdue tasks.`,
+        businessValue: `Prevents post-merger integration checklists from stalling after deal close.`
+      },
+      {
+        id: `YLD-78`,
+        name: `Admin Crew (department concept)`,
+        domain: `Bespoke, Concepts & Drafts`,
+        autonomy: `Multi-Agent Systems`,
+        workflowType: `Team of agents`,
+        origin: `Departments: concepts · Concept entry`,
+        maturity: `Concept`,
+        coreFunction: `Coordinates several specialist agents to assist with departmental administration, such as compiling email responses and updating summary sheets.`,
+        architecture: `Concept entry demonstrating multi-agent coordination; the active working implementation is Admin Crew on the SME agent ladder.`,
+        humanLoop: `Compiled summaries and draft emails await staff approval before action.`,
+        businessValue: `Illustrates how multi-agent crews scale routine departmental coordination.`
+      },
+      {
+        id: `YLD-79`,
+        name: `LLM Dashboard`,
+        domain: `Bespoke, Concepts & Drafts`,
+        autonomy: `Automations`,
+        workflowType: `Fixed steps`,
+        origin: `Platform & dashboard · Usage Telemetry`,
+        maturity: `Live Demo`,
+        coreFunction: `Tracks real logged token usage per agent, model, day, and month - with budget thresholds, month-end usage forecasts, and anomaly spike alerts.`,
+        architecture: `Pure deterministic telemetry and aggregation pipeline built directly on logged token counts - no AI involved in the monitoring logic.`,
+        humanLoop: `Alerts notify administrators immediately when daily usage spikes beyond normal operational patterns.`,
+        businessValue: `Provides complete visibility over AI operational consumption and prevents unexpected usage spikes.`
+      }
+    ];
+
+    // Application state
+
+    const SOLUTIONS = [{"key": "discovery-day", "title": "Discovery Day", "cat": "Start here", "deep": null, "summary": "A deep look at where your team loses time, ending with a clear, costed plan for your first AI employee."}, {"key": "yield-opportunity-map", "title": "Yield Opportunity Map", "cat": "Start here", "deep": null, "summary": "Your blueprint after the Discovery Day: where the hours go and which automations pay back first."}, {"key": "data-audit", "title": "Data Audit", "cat": "Start here", "deep": null, "summary": "A read-only scan of your business data. Every source gets a score, and fixes come in order of time saved."}, {"key": "bespoke-ai-agents", "title": "Bespoke AI Agents", "cat": "Start here", "deep": null, "summary": "AI agents and automations built for the jobs that slow your team down, scoped with you in a Discovery Day."}, {"key": "agora-psa", "title": "Agora PSA", "cat": "Platforms", "deep": "agora-psa-in-depth", "summary": "Clients, deals, service desk, projects, time and invoicing in one place, with an AI team doing the admin."}, {"key": "ai-helpdesk-portal", "title": "AI Helpdesk & Client Portal", "cat": "Platforms", "deep": null, "summary": "Support emails become tickets, the AI drafts replies, and clients follow everything in their own portal."}, {"key": "bid-knowledge", "title": "Bid & Knowledge", "cat": "Platforms", "deep": "bid-knowledge-in-depth", "summary": "Find public tenders, decide fast, and write every answer from your own documents, with the source shown."}, {"key": "data-bridge", "title": "Data Bridge", "cat": "Platforms", "deep": "data-bridge-in-depth", "summary": "Join up the apps you already use. Type it once, and know straight away when something does not move."}, {"key": "invoice-processing", "title": "Invoice Processing", "cat": "Finance & documents", "deep": null, "summary": "Supplier invoices are read, checked against your accounts system and sent for approval, with no keying in."}, {"key": "document-automation", "title": "Document Automation", "cat": "Finance & documents", "deep": null, "summary": "Supplier invoices, sales orders and acknowledgements are read, checked and posted into your systems."}, {"key": "deadline-watcher", "title": "Deadline Watcher", "cat": "Finance & documents", "deep": null, "summary": "Every date a UK limited company must not miss, worked out from a few facts, with reminders before each one."}, {"key": "sales-intelligence", "title": "Sales Intelligence", "cat": "Customers & sales", "deep": null, "summary": "Your sales team sees which accounts need attention today, with the reason, the next action and an opening line."}, {"key": "customer-data-enrichment", "title": "Customer Data Enrichment", "cat": "Customers & sales", "deep": null, "summary": "Missing fields on customer records are filled in from public company information, with the evidence."}, {"key": "product-catalogue", "title": "Product & Catalogue Data", "cat": "Customers & sales", "deep": null, "summary": "Bare product names become complete listings: descriptions, key specs, search-friendly titles and image briefs."}, {"key": "inbox-manager", "title": "Inbox Manager", "cat": "Customers & sales", "deep": null, "summary": "Every email in your shared mailbox is read, sorted and flagged within five minutes, with a draft reply waiting."}, {"key": "ringfence", "title": "Ringfence", "cat": "People & protection", "deep": null, "summary": "Staff ask in plain English and get answers from your own documents, only from what they are allowed to see."}, {"key": "people-lifecycle", "title": "People Lifecycle", "cat": "People & protection", "deep": null, "summary": "When someone joins or leaves, every team gets its checklist, from a few facts about the person and the role."}, {"key": "break-glass", "title": "Break Glass", "cat": "People & protection", "deep": null, "summary": "An emergency handover plan for when someone the business depends on is suddenly unavailable."}];
+    const SOLUTION_MAP = {"YLD-01": "ringfence", "YLD-03": "ringfence", "YLD-02": "document-automation", "YLD-05": "bid-knowledge", "YLD-08": "bid-knowledge", "YLD-09": "bid-knowledge", "YLD-10": "bid-knowledge", "YLD-11": "bid-knowledge", "YLD-12": "bid-knowledge", "YLD-13": "bid-knowledge", "YLD-14": "bid-knowledge", "YLD-17": "inbox-manager", "YLD-22": "inbox-manager", "YLD-23": "inbox-manager", "YLD-24": "inbox-manager", "YLD-26": "inbox-manager", "YLD-18": "ai-helpdesk-portal", "YLD-19": "ai-helpdesk-portal", "YLD-20": "ai-helpdesk-portal", "YLD-25": "ai-helpdesk-portal", "YLD-29": "invoice-processing", "YLD-36": "invoice-processing", "YLD-39": "invoice-processing", "YLD-31": "data-bridge", "YLD-42": "customer-data-enrichment", "YLD-43": "product-catalogue", "YLD-44": "sales-intelligence", "YLD-45": "agora-psa", "YLD-46": "bespoke-ai-agents", "YLD-51": "people-lifecycle", "YLD-65": "people-lifecycle", "YLD-52": "break-glass", "YLD-69": "deadline-watcher", "YLD-71": "discovery-day"};
+    const SOL_BY_KEY = {};
+    SOLUTIONS.forEach(function(x) { SOL_BY_KEY[x.key] = x; });
+    function cleanText(t) {
+      return String(t || ``)
+        .replace(/First-class n8n Agent/g, `An AI agent`)
+        .replace(/n8n workflow JSON templates/g, `working workflow templates`)
+        .replace(/n8n workflow/g, `workflow`)
+        .replace(/modular n8n, RAG/g, `modular workflow, retrieval`)
+        .replace(/\bn8n\b/g, `workflow`);
+    }
+    const CATALOGUE = RAW_CATALOGUE
+      .filter(function(item) { return item.maturity !== `Inactive Draft` && item.autonomy !== `Unscoped Draft`; })
+      .map(function(item) {
+        const out = Object.assign({}, item);
+        [`name`, `coreFunction`, `architecture`, `humanLoop`, `businessValue`].forEach(function(k) { out[k] = cleanText(out[k]); });
+        if (out.id === `YLD-45`) out.name = `Agora PSA`;
+        out.solution = SOLUTION_MAP[out.id] || null;
+        return out;
+      });
+
+    const appState = {
+      search: ``,
+      autonomy: `ALL`,
+      domain: `ALL`,
+      maturity: `ALL`,
+      viewMode: `cards`,
+      showMatrix: true,
+      foldedDomains: {},
+      expandedInline: {},
+      modalId: null,
+      solution: null,
+      viewerKey: null
+    };
+
+    // Helper: get tag class for autonomy
+    function getAutonomyTagClass(autonomy) {
+      if (autonomy === `Automations`) return `tag-automation`;
+      if (autonomy === `AI Assistants`) return `tag-assistant`;
+      if (autonomy === `AI Agents`) return `tag-agent`;
+      if (autonomy === `Agentic AI`) return `tag-agentic`;
+      if (autonomy === `Multi-Agent Systems`) return `tag-multi`;
+      return `tag-draft`;
+    }
+
+    // Helper: escape HTML safely
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    // Filter dataset
+    function getFilteredItems() {
+      const q = appState.search.trim().toLowerCase();
+      return CATALOGUE.filter(function(item) {
+        if (appState.autonomy !== `ALL` && item.autonomy !== appState.autonomy) return false;
+        if (appState.domain !== `ALL` && item.domain !== appState.domain) return false;
+        if (appState.maturity !== `ALL` && item.maturity !== appState.maturity) return false;
+        if (appState.solution && item.solution !== appState.solution) return false;
+        if (q) {
+          const hay = [
+            item.id,
+            item.name,
+            item.domain,
+            item.autonomy,
+            item.workflowType,
+            item.coreFunction,
+            item.architecture,
+            item.businessValue
+          ].join(` `).toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+    }
+
+    // Render 5 Autonomy Level Tiles
+    function renderAutonomyLadder() {
+      const container = document.getElementById(`autonomy-ladder`);
+      if (!container) return;
+
+      const html = AUTONOMY_LEVELS.map(function(level) {
+        const count = CATALOGUE.filter(function(item) { return item.autonomy === level.id; }).length;
+        const activeClass = appState.autonomy === level.id ? ` is-active` : ``;
+        return `
+          <button type="button" class="ladder-tile${activeClass}" onclick="toggleAutonomyFilter('${level.id}')" aria-pressed="${appState.autonomy === level.id}">
+            <div class="ladder-tile-top">
+              <span class="mono-label">${escapeHtml(level.step)}</span>
+              <span class="carbon-tag ${level.tagClass}">${escapeHtml(level.workflowTag)}</span>
+            </div>
+            <div>
+              <div class="ladder-count">${count}</div>
+              <h3 class="ladder-name">${escapeHtml(level.id)}</h3>
+            </div>
+            <p class="ladder-desc">${escapeHtml(level.description)}</p>
+          </button>
+        `;
+      }).join(``);
+
+      container.innerHTML = html;
+
+      const draftBtn = document.getElementById(`btn-draft-filter`);
+      if (draftBtn) {
+        const isDraftActive = appState.autonomy === `Unscoped Draft`;
+        draftBtn.classList.toggle(`is-active`, isDraftActive);
+        draftBtn.setAttribute(`aria-pressed`, isDraftActive ? `true` : `false`);
+      }
+    }
+
+    // Render Matrix Table
+    function renderMatrix() {
+      const tbody = document.getElementById(`matrix-tbody`);
+      if (!tbody) return;
+
+      const cols = [`Automations`, `AI Assistants`, `AI Agents`, `Agentic AI`, `Multi-Agent Systems`];
+      const rowsHtml = DOMAINS.map(function(dom) {
+        let rowTotal = 0;
+        const cells = cols.map(function(col) {
+          const count = CATALOGUE.filter(function(item) {
+            return item.domain === dom.id && item.autonomy === col;
+          }).length;
+          rowTotal += count;
+          if (count === 0) {
+            return `<td class="num-col"><span class="matrix-cell-zero"> - </span></td>`;
+          }
+          return `<td class="num-col"><button type="button" class="matrix-cell-btn" onclick="jumpToCell('${dom.id}', '${col}')" title="Filter by ${escapeHtml(dom.shortLabel)} and ${escapeHtml(col)}">${count}</button></td>`;
+        }).join(``);
+
+        return `
+          <tr>
+            <td><button type="button" class="matrix-domain-btn" onclick="selectDomainFilter('${dom.id}')">${escapeHtml(dom.id)}</button></td>
+            ${cells}
+            <td class="num-col"><strong>${rowTotal}</strong></td>
+          </tr>
+        `;
+      }).join(``);
+
+      tbody.innerHTML = rowsHtml;
+    }
+
+    // Render Domain Filter Pills
+    function renderDomainPills() {
+      const container = document.getElementById(`domain-pills`);
+      if (!container) return;
+
+      const allActive = appState.domain === `ALL` ? ` is-active` : ``;
+      const pills = [
+        `<button type="button" class="domain-pill${allActive}" onclick="selectDomainFilter('ALL')" aria-pressed="${appState.domain === `ALL`}">All domains <span class="domain-pill-count">${CATALOGUE.length}</span></button>`
+      ];
+
+      DOMAINS.forEach(function(dom) {
+        const count = CATALOGUE.filter(function(item) { return item.domain === dom.id; }).length;
+        const activeClass = appState.domain === dom.id ? ` is-active` : ``;
+        pills.push(
+          `<button type="button" class="domain-pill${activeClass}" onclick="selectDomainFilter('${dom.id}')" aria-pressed="${appState.domain === dom.id}">${escapeHtml(dom.shortLabel)} <span class="domain-pill-count">${count}</span></button>`
+        );
+      });
+
+      container.innerHTML = pills.join(``);
+    }
+
+    // Build a single Card HTML
+    function buildCardHtml(item) {
+      const tagClass = getAutonomyTagClass(item.autonomy);
+      const isDraft = item.autonomy === `Unscoped Draft`;
+      const isExpanded = Boolean(appState.expandedInline[item.id]);
+      const maturityTag = item.maturity === `Live Demo`
+        ? `<span class="carbon-tag tag-live">Live demo</span>`
+        : (item.maturity === `Concept` ? `<span class="carbon-tag tag-draft">Concept</span>` : ``);
+
+      return `
+        <article class="agent-card${isDraft ? ` is-draft` : ``}">
+          <div>
+            <div class="card-meta-row">
+              <div class="tag-group">
+                <span class="carbon-tag ${tagClass}">${escapeHtml(item.autonomy === `Unscoped Draft` ? `Not classified` : item.autonomy)}</span>
+                <span class="carbon-tag tag-draft">${escapeHtml(item.workflowType)}</span>
+                ${maturityTag}
+              </div>
+            </div>
+            <h3 class="card-title">${escapeHtml(item.name)}</h3>
+            <p class="card-desc">${escapeHtml(item.coreFunction)}</p>
+          </div>
+
+          <div class="card-inline-details" id="inline-${item.id}" ${isExpanded ? `` : `hidden`}>
+            <div><strong>Workflow logic:</strong> ${escapeHtml(item.architecture)}</div>
+            <div><strong>Business value:</strong> ${escapeHtml(item.businessValue)}</div>
+          </div>
+
+          <div class="card-actions">
+            <button type="button" class="card-action-btn" onclick="openDetailModal('${item.id}')">
+              View details
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+            ${item.solution ? `<button type="button" class="card-info-btn" onclick="openViewer('${item.solution}')">Infographic</button>` : ``}
+            <button type="button" class="card-expand-btn" onclick="toggleInlineExpand('${item.id}')" aria-expanded="${isExpanded}">
+              ${isExpanded ? `Less` : `Quick peek`}
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    // Render Main Directory (Cards or Table)
+    function renderDirectory() {
+      const root = document.getElementById(`directory-root`);
+      const countEl = document.getElementById(`results-count`);
+      if (!root || !countEl) return;
+
+      const items = getFilteredItems();
+      countEl.textContent = `Showing ${items.length} of ${CATALOGUE.length} capabilities`;
+      setTimeout(renderSolutionBanner, 0);
+
+      if (items.length === 0) {
+        root.innerHTML = `
+          <div class="empty-state">
+            <p class="mono-label">No matching capabilities</p>
+            <h3 class="section-heading"><strong>No agents or automations</strong> match your current filters</h3>
+            <p class="lede">Try clearing your search query or switching back to all autonomy levels and operational domains.</p>
+            <button type="button" class="btn-primary" onclick="resetAllFilters()">Clear all filters</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (appState.viewMode === `table`) {
+        const rows = items.map(function(item) {
+          const tagClass = getAutonomyTagClass(item.autonomy);
+          return `
+            <tr onclick="openDetailModal('${item.id}')">
+              <td><button type="button" class="table-row-btn" onclick="event.stopPropagation(); openDetailModal('${item.id}')">${escapeHtml(item.name)}</button></td>
+              <td>${escapeHtml(item.domain)}</td>
+              <td><span class="carbon-tag ${tagClass}">${escapeHtml(item.autonomy === `Unscoped Draft` ? `Not classified` : item.autonomy)}</span></td>
+              <td>${escapeHtml(item.workflowType)}</td>
+              <td>${escapeHtml(item.maturity)}</td>
+            </tr>
+          `;
+        }).join(``);
+
+        root.innerHTML = `
+          <div class="table-wrap">
+            <table class="spec-table" aria-label="Yield AI Ecosystem capabilities table">
+              <thead>
+                <tr>
+                  <th scope="col">Capability</th>
+                  <th scope="col">Operational Domain</th>
+                  <th scope="col">Autonomy Level</th>
+                  <th scope="col">Workflow Type</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        `;
+        return;
+      }
+
+      // Grouped by 6 Operational Domains
+      const blocks = DOMAINS.map(function(dom) {
+        const domItems = items.filter(function(item) { return item.domain === dom.id; });
+        if (domItems.length === 0) return ``;
+
+        const isFolded = Boolean(appState.foldedDomains[dom.id]);
+        const cardsHtml = isFolded ? `` : `<div class="card-grid">${domItems.map(buildCardHtml).join(``)}</div>`;
+
+        return `
+          <section class="domain-block" aria-label="${escapeHtml(dom.id)}">
+            <div class="domain-header">
+              <div>
+                <div class="domain-title-wrap">
+                  <h2 class="section-heading"><strong>${escapeHtml(dom.id)}</strong></h2>
+                  <span class="mono-label">${domItems.length} ${domItems.length === 1 ? `entry` : `entries`}</span>
+                </div>
+                <p class="lede" style="margin-top: var(--space-xs); font-size: 0.9rem;">${escapeHtml(dom.summary)}</p>
+              </div>
+              <button type="button" class="domain-fold-btn" onclick="toggleDomainFold('${dom.id}')" aria-expanded="${!isFolded}">
+                ${isFolded ? `Expand (${domItems.length})` : `Collapse`}
+              </button>
+            </div>
+            ${cardsHtml}
+          </section>
+        `;
+      }).join(``);
+
+      root.innerHTML = blocks;
+    }
+
+    // Sync controls and re-render
+    function syncAll() {
+      const autoSel = document.getElementById(`autonomy-select`);
+      if (autoSel) autoSel.value = appState.autonomy;
+
+      const matSel = document.getElementById(`maturity-select`);
+      if (matSel) matSel.value = appState.maturity;
+
+      const searchEl = document.getElementById(`search-input`);
+      if (searchEl && searchEl.value !== appState.search) searchEl.value = appState.search;
+
+      const cardsBtn = document.getElementById(`view-btn-cards`);
+      const tableBtn = document.getElementById(`view-btn-table`);
+      if (cardsBtn && tableBtn) {
+        cardsBtn.classList.toggle(`is-active`, appState.viewMode === `cards`);
+        tableBtn.classList.toggle(`is-active`, appState.viewMode === `table`);
+      }
+
+      renderAutonomyLadder();
+      renderDomainPills();
+      renderDirectory();
+    }
+
+    // Event handlers (hoisted function declarations)
+    function handleSearchInput(val) {
+      appState.search = val;
+      renderDirectory();
+    }
+
+    function handleAutonomySelect(val) {
+      appState.autonomy = val;
+      syncAll();
+    }
+
+    function handleMaturitySelect(val) {
+      appState.maturity = val;
+      syncAll();
+    }
+
+    function toggleAutonomyFilter(levelId) {
+      appState.autonomy = appState.autonomy === levelId ? `ALL` : levelId;
+      syncAll();
+    }
+
+    function selectDomainFilter(domainId) {
+      appState.domain = domainId;
+      syncAll();
+    }
+
+    function jumpToCell(domainId, autonomyId) {
+      appState.domain = domainId;
+      appState.autonomy = autonomyId;
+      appState.foldedDomains[domainId] = false;
+      syncAll();
+      const root = document.getElementById(`directory-root`);
+      if (root) root.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    function resetAllFilters() {
+      appState.search = ``;
+      appState.autonomy = `ALL`;
+      appState.domain = `ALL`;
+      appState.maturity = `ALL`;
+      appState.solution = null;
+      appState.foldedDomains = {};
+      syncAll();
+    }
+
+    function setViewMode(mode) {
+      appState.viewMode = mode;
+      syncAll();
+    }
+
+    function toggleDomainFold(domainId) {
+      appState.foldedDomains[domainId] = !appState.foldedDomains[domainId];
+      renderDirectory();
+    }
+
+    function toggleInlineExpand(itemId) {
+      appState.expandedInline[itemId] = !appState.expandedInline[itemId];
+      renderDirectory();
+    }
+
+    function toggleMatrixVisibility() {
+      appState.showMatrix = !appState.showMatrix;
+      const box = document.getElementById(`matrix-container`);
+      const btn = document.getElementById(`btn-toggle-matrix`);
+      if (box) box.hidden = !appState.showMatrix;
+      if (btn) btn.textContent = appState.showMatrix ? `Hide matrix` : `Show matrix`;
+    }
+
+    // Modal logic
+    function openDetailModal(itemId) {
+      const item = CATALOGUE.find(function(entry) { return entry.id === itemId; });
+      const modal = document.getElementById(`detail-modal`);
+      if (!item || !modal) return;
+
+      appState.modalId = itemId;
+
+      const tagsEl = document.getElementById(`modal-tags`);
+      const titleEl = document.getElementById(`modal-title`);
+      const originEl = document.getElementById(`modal-origin`);
+      const domainEl = document.getElementById(`modal-domain`);
+      const autoEl = document.getElementById(`modal-autonomy`);
+      const workflowEl = document.getElementById(`modal-workflow`);
+      const fnEl = document.getElementById(`modal-function`);
+      const archEl = document.getElementById(`modal-architecture`);
+      const guardEl = document.getElementById(`modal-guardrail`);
+      const valEl = document.getElementById(`modal-value`);
+
+      const tagClass = getAutonomyTagClass(item.autonomy);
+      if (tagsEl) {
+        tagsEl.innerHTML = `
+          <span class="carbon-tag ${tagClass}">${escapeHtml(item.autonomy === `Unscoped Draft` ? `Not classified` : item.autonomy)}</span>
+          <span class="carbon-tag tag-draft">${escapeHtml(item.maturity)}</span>
+        `;
+      }
+      if (titleEl) titleEl.innerHTML = `<strong>${escapeHtml(item.name)}</strong>`;
+      if (originEl) originEl.hidden = true;
+      renderModalCollateral(item);
+      if (domainEl) domainEl.textContent = item.domain;
+      if (autoEl) autoEl.textContent = item.autonomy === `Unscoped Draft` ? `Not classified (Draft)` : item.autonomy;
+      if (workflowEl) workflowEl.textContent = item.workflowType;
+      if (fnEl) fnEl.textContent = item.coreFunction;
+      if (archEl) archEl.textContent = item.architecture;
+      if (guardEl) guardEl.textContent = item.humanLoop;
+      if (valEl) valEl.textContent = item.businessValue;
+
+      // Prev / Next button states inside current filtered list
+      const filtered = getFilteredItems();
+      const idx = filtered.findIndex(function(entry) { return entry.id === itemId; });
+      const prevBtn = document.getElementById(`modal-prev-btn`);
+      const nextBtn = document.getElementById(`modal-next-btn`);
+      if (prevBtn) prevBtn.disabled = idx <= 0;
+      if (nextBtn) nextBtn.disabled = idx === -1 || idx >= filtered.length - 1;
+
+      modal.hidden = false;
+      const closeBtn = modal.querySelector(`.modal-close-btn`);
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function stepModal(delta) {
+      if (!appState.modalId) return;
+      const filtered = getFilteredItems();
+      const idx = filtered.findIndex(function(entry) { return entry.id === appState.modalId; });
+      if (idx === -1) return;
+      const target = filtered[idx + delta];
+      if (target) openDetailModal(target.id);
+    }
+
+    function closeDetailModal() {
+      const modal = document.getElementById(`detail-modal`);
+      if (modal) modal.hidden = true;
+      appState.modalId = null;
+    }
+
+    function handleBackdropClick(evt) {
+      if (evt.target && evt.target.id === `detail-modal`) {
+        closeDetailModal();
+      }
+    }
+
+
+    // ---- Solutions library and infographic viewer ----
+    function agentsFor(key) {
+      return CATALOGUE.filter(function(item) { return item.solution === key; });
+    }
+    function renderLibrary() {
+      const root = document.getElementById(`library-root`);
+      if (!root) return;
+      const cats = [];
+      SOLUTIONS.forEach(function(x) { if (cats.indexOf(x.cat) === -1) cats.push(x.cat); });
+      root.innerHTML = cats.map(function(cat) {
+        const cards = SOLUTIONS.filter(function(x) { return x.cat === cat; }).map(function(x) {
+          const n = agentsFor(x.key).length;
+          return `
+            <article class="lib-card">
+              <button type="button" class="lib-thumb" onclick="openViewer('${x.key}')" aria-label="View the ${escapeHtml(x.title)} infographic">
+                <img src="thumbs/${x.key}.jpg" alt="" loading="lazy">
+              </button>
+              <div class="lib-body">
+                <h4>${escapeHtml(x.title)}</h4>
+                <p>${escapeHtml(x.summary)}</p>
+                <div class="lib-links">
+                  <button type="button" class="lib-link" onclick="openViewer('${x.key}')">View</button>
+                  ${x.deep ? `<button type="button" class="lib-link" onclick="openViewer('${x.deep}')">In-depth overview</button>` : ``}
+                  <a class="lib-link" href="pdf/${x.key}.pdf" target="_blank" rel="noopener">PDF</a>
+                  ${n ? `<button type="button" class="lib-link" onclick="showSolutionAgents('${x.key}')">${n} agent${n === 1 ? `` : `s`}</button>` : ``}
+                </div>
+              </div>
+            </article>`;
+        }).join(``);
+        return `<div class="lib-group"><h3>${escapeHtml(cat)}</h3><div class="lib-grid">${cards}</div></div>`;
+      }).join(``);
+    }
+    function solutionForKey(key) {
+      const base = key.replace(/-in-depth$/, ``);
+      return { sol: SOL_BY_KEY[base], deep: /-in-depth$/.test(key) };
+    }
+    function openViewer(key) {
+      const v = document.getElementById(`viewer`);
+      const info = solutionForKey(key);
+      if (!v || !info.sol) return;
+      appState.viewerKey = key;
+      document.getElementById(`viewer-title`).textContent = info.sol.title + (info.deep ? ` - in-depth overview` : ``);
+      document.getElementById(`viewer-cat`).textContent = info.sol.cat;
+      const img = document.getElementById(`viewer-img`);
+      img.src = `img/${key}.jpg`;
+      img.alt = info.sol.title + ` infographic`;
+      document.getElementById(`viewer-pdf`).href = `pdf/${key}.pdf`;
+      const sw = document.getElementById(`viewer-switch`);
+      if (info.sol.deep) {
+        sw.hidden = false;
+        sw.textContent = info.deep ? `One-pager` : `In-depth overview`;
+        sw.onclick = function() { openViewer(info.deep ? info.sol.key : info.sol.deep); };
+      } else {
+        sw.hidden = true;
+      }
+      document.getElementById(`viewer-scroll`).scrollTop = 0;
+      v.hidden = false;
+      const close = v.querySelector(`.modal-close-btn`);
+      if (close) close.focus();
+    }
+    function closeViewer() {
+      const v = document.getElementById(`viewer`);
+      if (v) v.hidden = true;
+    }
+    function showSolutionAgents(key) {
+      appState.search = ``;
+      appState.autonomy = `ALL`;
+      appState.domain = `ALL`;
+      appState.maturity = `ALL`;
+      appState.solution = key;
+      syncAll();
+      const root = document.getElementById(`directory-root`);
+      if (root) root.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+    function renderSolutionBanner() {
+      const root = document.getElementById(`directory-root`);
+      if (!root || !appState.solution) return;
+      const x = SOL_BY_KEY[appState.solution];
+      if (!x) return;
+      root.insertAdjacentHTML(`afterbegin`, `<div class="solution-banner"><span>Showing the agents behind <strong>${escapeHtml(x.title)}</strong></span><button type="button" class="lib-link" onclick="appState.solution = null; syncAll();">Show all agents</button></div>`);
+    }
+    function renderModalCollateral(item) {
+      const box = document.getElementById(`modal-collateral`);
+      if (!box) return;
+      const x = item.solution ? SOL_BY_KEY[item.solution] : SOL_BY_KEY[`discovery-day`];
+      const intro = item.solution ? `Part of` : `Not sure where to start? Most projects begin with`;
+      box.innerHTML = `
+        <div class="collateral-card">
+          <img src="thumbs/${x.key}.jpg" alt="">
+          <div>
+            <p>${intro}</p>
+            <h4>${escapeHtml(x.title)}</h4>
+            <div class="lib-links">
+              <button type="button" class="lib-link" onclick="openViewer('${x.key}')">View infographic</button>
+              ${x.deep ? `<button type="button" class="lib-link" onclick="openViewer('${x.deep}')">In-depth overview</button>` : ``}
+              <a class="lib-link" href="pdf/${x.key}.pdf" target="_blank" rel="noopener">PDF</a>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    document.addEventListener(`keydown`, function(evt) {
+      if (evt.key === `Escape`) {
+        const viewer = document.getElementById(`viewer`);
+        if (viewer && !viewer.hidden) { closeViewer(); return; }
+        const modal = document.getElementById(`detail-modal`);
+        if (modal && !modal.hidden) closeDetailModal();
+      }
+    });
+
+    // Initial boot
+    (function() {
+      const t = String(CATALOGUE.length);
+      const a = document.getElementById(`stat-total`); if (a) a.textContent = t;
+      const b = document.getElementById(`lede-total`); if (b) b.textContent = t;
+    })();
+    renderLibrary();
+    renderMatrix();
+    syncAll();
+  </script>
+
+
+</body>
+</html>
